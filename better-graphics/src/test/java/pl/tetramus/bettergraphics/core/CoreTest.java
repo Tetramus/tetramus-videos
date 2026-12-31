@@ -43,6 +43,14 @@ public final class CoreTest {
         near(EnchantStyle.RAINBOW.color(0.25, 0), EnchantStyle.RAINBOW.color(1.25, 0));
         near(Math.PI / 2, Swing.angle(1, 0, 0, 0, 3, 0)); near(0, Swing.angle(0, 0, 0, 1, 0, 0));
         near(0, Swing.strength(0.05, 0.05)); near(1, Swing.strength(1, 0.05)); near(0, Swing.strength(1, 0));
+
+        var piece = new Debris(0, 3, 0, 2, 4, 0, 0.4, 3, 5);
+        double lowest = 9;
+        for (int i = 0; i < 170; i++) { piece.advance(0.016, (x, y, z) -> y < 0 || x > 2); lowest = Math.min(lowest, piece.y); }
+        if (lowest < 0.1 || piece.y > 0.5 || piece.x > 2 || piece.gone()) throw new AssertionError("debris left the ground: " + piece.x + " " + piece.y + " " + lowest);
+        near(0.4, piece.scale());
+        for (int i = 0; i < 20; i++) piece.advance(0.016, (x, y, z) -> y < 0);
+        near(0, piece.scale());
         System.out.println("core OK");
     }
 }

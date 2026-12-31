@@ -17,7 +17,7 @@ import pl.tetramus.bettergraphics.core.EnchantStyle;
 
 /** Features on the left, details of the chosen one on the right. The world stays visible as a live preview. */
 public final class SettingsScreen extends Screen {
-    private enum Page { ENCHANTS, ATMOSPHERE, CONTRAILS, CINEMATIC, SLEEP }
+    private enum Page { ENCHANTS, ATMOSPHERE, CONTRAILS, BLASTS, CINEMATIC, SLEEP }
 
     private static final int SIDE = 138, PAD = 12;
     private static Page page = Page.ENCHANTS;
@@ -57,6 +57,7 @@ public final class SettingsScreen extends Screen {
             case ENCHANTS -> () -> s.enchants;
             case ATMOSPHERE -> () -> s.atmosphere;
             case CONTRAILS -> () -> s.contrails;
+            case BLASTS -> () -> s.blasts;
             case CINEMATIC -> () -> s.cinematic;
             case SLEEP -> () -> s.sleep;
         };
@@ -67,6 +68,7 @@ public final class SettingsScreen extends Screen {
             case ENCHANTS -> s.enchants = !s.enchants;
             case ATMOSPHERE -> s.atmosphere = !s.atmosphere;
             case CONTRAILS -> s.contrails = !s.contrails;
+            case BLASTS -> s.blasts = !s.blasts;
             case CINEMATIC -> s.cinematic = !s.cinematic;
             case SLEEP -> s.sleep = !s.sleep;
         }
@@ -100,6 +102,10 @@ public final class SettingsScreen extends Screen {
                 addRenderableWidget(new Switch(right, y + 32, half, 14, text("trail.arrows"), () -> s.trailArrows, () -> s.trailArrows = !s.trailArrows));
                 addRenderableWidget(new Switch(x, y + 54, half, 14, text("trail.xp"), () -> s.trailXp, () -> s.trailXp = !s.trailXp));
                 addRenderableWidget(new Switch(right, y + 54, half, 14, text("trail.allays"), () -> s.trailAllays, () -> s.trailAllays = !s.trailAllays));
+            }
+            case BLASTS -> {
+                addRenderableWidget(new FlatSlider(x, y, w, text("debris"), 0, 2, s.blastDebris, SettingsScreen::percent, v -> s.blastDebris = v));
+                addRenderableWidget(new Switch(x, y + 32, w, 14, text("shake"), () -> s.blastShake, () -> s.blastShake = !s.blastShake));
             }
             case CINEMATIC -> {
                 addRenderableWidget(new FlatSlider(x, y, w, text("glide"), 0.3, 2, s.glideSeconds, SettingsScreen::seconds, v -> s.glideSeconds = v));

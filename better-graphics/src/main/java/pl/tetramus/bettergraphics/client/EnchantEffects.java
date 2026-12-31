@@ -44,12 +44,14 @@ public final class EnchantEffects {
     private static final float PIXEL = 1 / 16f;
     private static final int RIM_COPIES = 12, GLOW_COPIES = 14, GLOW_RINGS = 5, SPARK_LIMIT = 40, SMOOTH_STEPS = 6;
     private static final double SLASH_SECONDS = 0.26;
-    private static final Identifier WHITE = texture("white"), STAR = texture("star"), FLAKE = texture("flake");
+    static final Identifier WHITE = texture("white");
+    private static final Identifier STAR = texture("star"), FLAKE = texture("flake");
 
     private static final RenderPipeline RIM_PIPELINE = pipeline("rim", ColorTargetState.DEFAULT, DepthStencilState.DEFAULT);
     private static final RenderPipeline GLOW_PIPELINE = pipeline("glow", new ColorTargetState(BlendFunction.TRANSLUCENT),
             new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false));
-    private static final Function<Identifier, RenderType> RIM = type("rim", RIM_PIPELINE), GLOW = type("glow", GLOW_PIPELINE);
+    private static final Function<Identifier, RenderType> RIM = type("rim", RIM_PIPELINE);
+    static final Function<Identifier, RenderType> GLOW = type("glow", GLOW_PIPELINE);
 
     private static final List<Tracker> TRACKERS = new ArrayList<>();
     private static final Random RANDOM = new Random();

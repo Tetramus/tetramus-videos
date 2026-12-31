@@ -14,6 +14,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import pl.tetramus.bettergraphics.client.Blasts;
 import pl.tetramus.bettergraphics.client.CinematicController;
 import pl.tetramus.bettergraphics.client.PictureMode;
 import pl.tetramus.bettergraphics.client.SleepController;
@@ -45,9 +46,9 @@ abstract class CameraMixin {
             setRotation((float) v.yaw(), (float) v.pitch());
             return;
         }
-        if (detached || minecraft.player == null || entity != minecraft.player) return;
+        if (minecraft.player == null || entity != minecraft.player) return;
         CameraPose vanilla = new CameraPose(position.x, position.y, position.z, yRot, xRot);
-        CameraPose pose = CinematicController.camera(SleepController.camera(minecraft.player, vanilla));
+        CameraPose pose = Blasts.shake(detached ? vanilla : CinematicController.camera(SleepController.camera(minecraft.player, vanilla)));
         if (pose != vanilla) {
             setPosition(new Vec3(pose.x(), pose.y(), pose.z()));
             setRotation((float) pose.yaw(), (float) pose.pitch());

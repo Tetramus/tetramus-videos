@@ -43,6 +43,7 @@ public final class ClientSetup {
             CinematicController.reset();
             Contrails.reset();
             EnchantEffects.reset();
+            Blasts.reset();
         });
     }
 

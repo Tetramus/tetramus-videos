@@ -16,7 +16,7 @@ public final class Settings {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static Settings instance;
 
-    public boolean sleep = true, atmosphere = true, cinematic = true, contrails = true, enchants = true;
+    public boolean sleep = true, atmosphere = true, cinematic = true, contrails = true, enchants = true, blasts = true;
     public double sleepSeconds = 5, glideSeconds = 0.8;
     public boolean burst = true;
     public EnchantStyle enchantStyle = EnchantStyle.CHERRY;
@@ -25,6 +25,8 @@ public final class Settings {
     public boolean enchantSparks = true, enchantSlash = true;
     public double trailLength = 1, trailWidth = 1;
     public boolean trailElytra = true, trailArrows = true, trailXp = true, trailAllays = true;
+    public double blastDebris = 1;
+    public boolean blastShake = true;
     public Map<String, Atmosphere> biomes = defaults();
 
     public static Settings get() {
@@ -46,6 +48,7 @@ public final class Settings {
                     s.enchantGlow = clamp(s.enchantGlow, 0, 1.5);
                     s.trailLength = clamp(s.trailLength, 0.4, 2);
                     s.trailWidth = clamp(s.trailWidth, 0.4, 3);
+                    s.blastDebris = clamp(s.blastDebris, 0, 2);
                     if (s.enchantStyle == null) s.enchantStyle = EnchantStyle.CHERRY;
                     return s;
                 }
