@@ -26,6 +26,15 @@ public final class CoreTest {
         near(-90, CameraPose.lookAt(0, 0, 0, 5, 0, 0).yaw());
         near(45, CameraPose.lookAt(0, 5, 0, 0, 0, 5).pitch());
 
+        var lens = new Lens(37, 21, 60, 640, 360);
+        double[] ray = lens.ray(100, 300), seen = lens.project(ray[0] * 3, ray[1] * 3, ray[2] * 3);
+        near(100, seen[0]); near(300, seen[1]);
+        double[] middle = new Lens(0, 0, 60, 640, 360).project(0, 0, 5), east = new Lens(0, 0, 60, 640, 360).project(-1, 1, 5);
+        near(320, middle[0]); near(180, middle[1]);
+        if (east[0] <= 320 || east[1] >= 180 || lens.project(-ray[0], -ray[1], -ray[2]) != null) throw new AssertionError("lens axes");
+        double[][] square = {{0, 0}, {4, 0}, {4, 4}, {0, 4}};
+        if (!Lens.inside(square, 1, 3) || Lens.inside(square, 5, 3)) throw new AssertionError("inside");
+
         var v = new PictureView(0, 0, 0, 50);
         v.pan(4, 0); near(4, v.offsetX()); near(0, v.offsetY());
         v.pan(-4, 3); near(0, v.offsetX()); near(3 * Math.sin(Math.toRadians(v.pitch())), v.offsetY());

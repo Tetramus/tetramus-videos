@@ -9,10 +9,12 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.inventory.EnchantmentMenu;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import pl.tetramus.bettergraphics.client.hands.Hands;
 import pl.tetramus.bettergraphics.core.CameraPose;
 import pl.tetramus.bettergraphics.core.Maths;
 
@@ -21,7 +23,7 @@ public final class CinematicController {
     private static Screen seen;
     private static CameraPose shot;
     private static BlockPos block;
-    private static boolean open, wasEnchanted;
+    private static boolean open, wasEnchanted, byHand;
     private static double progress;
     private static long last;
 
@@ -42,18 +44,31 @@ public final class CinematicController {
         if (screen != seen) {
             seen = screen;
             boolean container = screen instanceof AbstractContainerScreen<?>
-                    && !(screen instanceof InventoryScreen) && !(screen instanceof CreativeModeInventoryScreen);
+                    && !(screen instanceof InventoryScreen) && player.containerMenu != player.inventoryMenu && !(screen instanceof CreativeModeInventoryScreen);
             open = container && Settings.get().cinematic && mc.options.getCameraType().isFirstPerson()
                     && mc.hitResult instanceof BlockHitResult hit && hit.getType() == HitResult.Type.BLOCK
-                    && frame(player, hit.getBlockPos());
+                    && (byHand(player, hit.getBlockPos()) || frame(player, hit.getBlockPos()));
             wasEnchanted = true;
         }
         if (open && player.containerMenu instanceof EnchantmentMenu menu) {
-            boolean enchanted = !menu.getSlot(0).hasItem() || menu.getSlot(0).getItem().isEnchanted();
-            if (Settings.get().burst && enchanted && !wasEnchanted && menu.getSlot(0).hasItem()) burst(player);
+            boolean enchanted = !menu.getSlot(0).hasItem() || EnchantmentHelper.hasAnyEnchantments(menu.getSlot(0).getItem());
+            if (Settings.get().burst && !byHand && enchanted && !wasEnchanted && menu.getSlot(0).hasItem()) burst(player);
             wasEnchanted = enchanted;
         }
     }
+
+    /** Close view of a block that is used by hand. */
+    private static boolean byHand(LocalPlayer player, BlockPos pos) {
+        CameraPose close = Hands.shot(player);
+        byHand = close != null;
+        if (!byHand) return false;
+        shot = close;
+        block = pos;
+        return true;
+    }
+
+    /** Hands need the same view for every player, so the field of view glides along with the camera. */
+    public static float fov(float vanilla) { return byHand && active() ? (float) Maths.lerp(vanilla, 60, Maths.smoothstep(progress)) : vanilla; }
 
     /** Picks a spot in front of the block, turned so the block sits left of the menu. */
     private static boolean frame(LocalPlayer player, BlockPos pos) {

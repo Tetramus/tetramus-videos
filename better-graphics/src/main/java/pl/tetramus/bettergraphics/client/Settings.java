@@ -18,7 +18,7 @@ public final class Settings {
 
     public boolean sleep = true, atmosphere = true, cinematic = true, contrails = true, enchants = true, blasts = true;
     public double sleepSeconds = 5, glideSeconds = 0.8;
-    public boolean burst = true;
+    public boolean burst = true, hands = true, backpack = true;
     public EnchantStyle enchantStyle = EnchantStyle.CHERRY;
     /** Rim in item pixels, glow as opacity. */
     public double enchantWidth = 0.55, enchantGlow = 1;
