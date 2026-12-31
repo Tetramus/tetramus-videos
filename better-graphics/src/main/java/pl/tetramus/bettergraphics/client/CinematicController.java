@@ -18,7 +18,6 @@ import pl.tetramus.bettergraphics.core.Maths;
 
 /** Glides the first-person camera to the block whose screen is open. */
 public final class CinematicController {
-    private static final double SECONDS = 0.7;
     private static Screen seen;
     private static CameraPose shot;
     private static BlockPos block;
@@ -51,7 +50,7 @@ public final class CinematicController {
         }
         if (open && player.containerMenu instanceof EnchantmentMenu menu) {
             boolean enchanted = !menu.getSlot(0).hasItem() || menu.getSlot(0).getItem().isEnchanted();
-            if (enchanted && !wasEnchanted && menu.getSlot(0).hasItem()) burst(player);
+            if (Settings.get().burst && enchanted && !wasEnchanted && menu.getSlot(0).hasItem()) burst(player);
             wasEnchanted = enchanted;
         }
     }
@@ -89,8 +88,8 @@ public final class CinematicController {
     }
 
     public static void frame() {
-        long now = System.nanoTime();
-        double step = Math.min(0.1, (now - last) / 1e9) / SECONDS;
+        long now = net.minecraft.util.Util.getNanos();
+        double step = Math.min(0.1, (now - last) / 1e9) / Settings.get().glideSeconds;
         last = now;
         progress = Maths.clamp01(progress + (open ? step : -step * 1.6));
     }

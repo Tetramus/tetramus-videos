@@ -8,6 +8,7 @@ public final class CoreTest {
 
     public static void main(String[] a) {
         near(0x800080, Maths.mixColor(0xFF0000, 0x0000FF, 0.5));
+        near(2, Maths.catmullRom(1, 2, 3, 4, 0)); near(3, Maths.catmullRom(1, 2, 3, 4, 1)); near(2.5, Maths.catmullRom(1, 2, 3, 4, 0.5));
         near(360, Maths.lerpAngle(350, 10, 0.5));
 
         var s = new SleepTransition(37000, 48000, 4);
@@ -38,8 +39,10 @@ public final class CoreTest {
         near(0.5, t.alpha(new Trail.Point(0, 0, 0, 0), 1));
         t.expire(10); near(0, t.points().size());
 
-        var e = new EnchantStyle(0xFF00FF, 0xFFFF00, 1, 2);
-        near(0xFF00FF, e.color(0)); near(0xFFFF00, e.color(0.5)); near(2, e.outlineWidth(0.5));
+        near(0xFF5FB0, EnchantStyle.CHERRY.color(0, 0)); near(0xFFE39A, EnchantStyle.CHERRY.color(0.5, 0));
+        near(EnchantStyle.RAINBOW.color(0.25, 0), EnchantStyle.RAINBOW.color(1.25, 0));
+        near(Math.PI / 2, Swing.angle(1, 0, 0, 0, 3, 0)); near(0, Swing.angle(0, 0, 0, 1, 0, 0));
+        near(0, Swing.strength(0.05, 0.05)); near(1, Swing.strength(1, 0.05)); near(0, Swing.strength(1, 0));
         System.out.println("core OK");
     }
 }

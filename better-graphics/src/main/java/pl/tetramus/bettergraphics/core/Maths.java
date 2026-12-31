@@ -19,6 +19,11 @@ public final class Maths {
         return a + d * t;
     }
 
+    /** Smooth curve through b (t = 0) and c (t = 1), shaped by the neighbours a and d. */
+    public static double catmullRom(double a, double b, double c, double d, double t) {
+        return 0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t);
+    }
+
     public static int mixColor(int a, int b, double t) {
         t = clamp01(t);
         int out = 0;

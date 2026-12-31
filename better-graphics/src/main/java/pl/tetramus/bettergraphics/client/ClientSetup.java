@@ -3,7 +3,6 @@ package pl.tetramus.bettergraphics.client;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -13,6 +12,7 @@ import net.minecraftforge.client.event.RenderHandEvent;
 import net.minecraftforge.client.event.ScreenEvent;
 import net.minecraftforge.event.TickEvent;
 import pl.tetramus.bettergraphics.BetterGraphics;
+import pl.tetramus.bettergraphics.client.ui.FlatButton;
 
 public final class ClientSetup {
     private static final KeyMapping.Category CATEGORY =
@@ -34,14 +34,15 @@ public final class ClientSetup {
         RenderHandEvent.BUS.addListener(event -> PictureMode.active() || CinematicController.active() || SleepController.holdingCamera());
         ScreenEvent.Init.Post.BUS.addListener(event -> {
             if (event.getScreen() instanceof PauseScreen pause && pause.showsPauseMenu()) {
-                event.addListener(Button.builder(Component.translatable("bettergraphics.settings"),
-                        b -> Minecraft.getInstance().gui.setScreen(new SettingsScreen())).bounds(pause.width - 114, 8, 106, 20).build());
+                event.addListener(new FlatButton(pause.width - 114, 8, 106, 20,
+                        Component.translatable("bettergraphics.settings"), true, () -> Minecraft.getInstance().gui.setScreen(new SettingsScreen())));
             }
         });
         ClientPlayerNetworkEvent.LoggingOut.BUS.addListener(event -> {
             SleepController.reset();
             CinematicController.reset();
             Contrails.reset();
+            EnchantEffects.reset();
         });
     }
 

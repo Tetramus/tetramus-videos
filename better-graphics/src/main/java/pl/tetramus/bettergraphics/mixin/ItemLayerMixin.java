@@ -8,7 +8,7 @@ import net.minecraft.world.item.ItemDisplayContext;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
-import pl.tetramus.bettergraphics.client.EnchantOutline;
+import pl.tetramus.bettergraphics.client.EnchantEffects;
 
 @Mixin(ItemStackRenderState.LayerRenderState.class)
 abstract class ItemLayerMixin {
@@ -17,6 +17,6 @@ abstract class ItemLayerMixin {
     private void bettergraphics$outline(SubmitNodeCollector out, PoseStack stack, ItemDisplayContext context, int light, int overlay,
                                         int outline, int[] tints, ItemQuads quads, ItemStackRenderState.FoilType foil) {
         out.submitItem(stack, context, light, overlay, outline, tints, quads, foil);
-        if (foil != ItemStackRenderState.FoilType.NONE) EnchantOutline.submit(stack, out, context, quads);
+        if (foil != ItemStackRenderState.FoilType.NONE) EnchantEffects.submit(stack, out, context, quads);
     }
 }

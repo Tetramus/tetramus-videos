@@ -9,6 +9,7 @@ import java.util.Map;
 import java.util.TreeMap;
 import net.minecraftforge.fml.loading.FMLPaths;
 import pl.tetramus.bettergraphics.core.Atmosphere;
+import pl.tetramus.bettergraphics.core.EnchantStyle;
 
 /** User settings, stored in config/bettergraphics.json. */
 public final class Settings {
@@ -16,7 +17,14 @@ public final class Settings {
     private static Settings instance;
 
     public boolean sleep = true, atmosphere = true, cinematic = true, contrails = true, enchants = true;
-    public double sleepSeconds = 5;
+    public double sleepSeconds = 5, glideSeconds = 0.8;
+    public boolean burst = true;
+    public EnchantStyle enchantStyle = EnchantStyle.CHERRY;
+    /** Rim in item pixels, glow as opacity. */
+    public double enchantWidth = 0.55, enchantGlow = 1;
+    public boolean enchantSparks = true, enchantSlash = true;
+    public double trailLength = 1, trailWidth = 1;
+    public boolean trailElytra = true, trailArrows = true, trailXp = true, trailAllays = true;
     public Map<String, Atmosphere> biomes = defaults();
 
     public static Settings get() {
@@ -32,7 +40,13 @@ public final class Settings {
                 Settings s = GSON.fromJson(Files.readString(file()), Settings.class);
                 if (s != null) {
                     if (s.biomes == null) s.biomes = defaults();
-                    s.sleepSeconds = Math.max(0.5, Math.min(30, s.sleepSeconds));
+                    s.sleepSeconds = clamp(s.sleepSeconds, 0.5, 30);
+                    s.glideSeconds = clamp(s.glideSeconds, 0.1, 5);
+                    s.enchantWidth = clamp(s.enchantWidth, 0.2, 1);
+                    s.enchantGlow = clamp(s.enchantGlow, 0, 1.5);
+                    s.trailLength = clamp(s.trailLength, 0.4, 2);
+                    s.trailWidth = clamp(s.trailWidth, 0.4, 3);
+                    if (s.enchantStyle == null) s.enchantStyle = EnchantStyle.CHERRY;
                     return s;
                 }
             }
@@ -41,6 +55,8 @@ public final class Settings {
         }
         return new Settings();
     }
+
+    private static double clamp(double v, double min, double max) { return Math.max(min, Math.min(max, v)); }
 
     public void save() {
         try {

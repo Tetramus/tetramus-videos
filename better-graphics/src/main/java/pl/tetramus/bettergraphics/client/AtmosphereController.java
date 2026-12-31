@@ -22,7 +22,7 @@ public final class AtmosphereController {
     }
 
     public static void update(ClientLevel level, Camera camera) {
-        long now = System.nanoTime();
+        long now = net.minecraft.util.Util.getNanos();
         double dt = Math.min(0.25, (now - last) / 1e9);
         last = now;
         Settings s = Settings.get();

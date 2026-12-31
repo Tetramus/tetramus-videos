@@ -16,23 +16,23 @@ public final class SleepController {
     private SleepController() {}
 
     public static void tick(LocalPlayer player) {
-        if (player.isSleeping()) sleptAt = System.nanoTime();
+        if (player.isSleeping()) sleptAt = net.minecraft.util.Util.getNanos();
     }
 
     /** Called when the server moves a clock. */
     public static void clockJumped(long from, long to) {
         LocalPlayer player = Minecraft.getInstance().player;
         if (!Settings.get().sleep || player == null || to - from < 1000 || to - from > 24000) return;
-        if (!player.isSleeping() && System.nanoTime() - sleptAt > 3_000_000_000L) return;
+        if (!player.isSleeping() && net.minecraft.util.Util.getNanos() - sleptAt > 3_000_000_000L) return;
         sweep = new SleepTransition(from, to, Settings.get().sleepSeconds);
         target = to;
-        last = System.nanoTime();
+        last = net.minecraft.util.Util.getNanos();
         release = 0;
     }
 
     public static void frame() {
         if (sweep == null) return;
-        long now = System.nanoTime();
+        long now = net.minecraft.util.Util.getNanos();
         if (!Minecraft.getInstance().isPaused()) sweep.advance((now - last) / 1e9);
         last = now;
         if (sweep.done()) reset();

@@ -6,8 +6,9 @@ Kliencki mod do Minecraft Java 26.3 (Forge 66+). Kod własny, inspirowany pomys�
 - **Atmosfera biomów**: własna mgła, niebo, chmury i gwiazdy dla każdego biomu, z edytorem na żywo
 - **Filmowe interakcje**: kamera podjeżdża do używanego bloku, rozbłysk przy zaklinaniu
 - **Tryb zdjęć**: izometryczny widok świata z zapisem zrzutu
-- **Smugi**: za elytrą, kulkami XP i allayami
-- **Obrys zaklęć**: pulsujący kontur zaklętych przedmiotów
+- **Smugi**: za elytrą, strzałami, kulkami XP i allayami
+- **Blask zaklęć**: świecąca krawędź z miękką poświatą, iskry i ślad cięcia; 5 stylów (Wiśnia, Słońce, Mróz, Magia, Tęcza)
+- **Menu**: jeden panel ze wszystkimi ustawieniami i podglądem na żywo, próbnik kolorów dla biomów
 
 Klawisze: `B` ustawienia, `H` tryb zdjęć. Ustawienia: `config/bettergraphics.json`.
 
