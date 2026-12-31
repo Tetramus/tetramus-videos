@@ -1,0 +1,45 @@
+package pl.tetramus.bettergraphics.core;
+
+/** Dependency-free checks: run with java -ea. */
+public final class CoreTest {
+    static void near(double want, double got) {
+        if (Math.abs(want - got) > 1e-6) throw new AssertionError("expected " + want + ", got " + got);
+    }
+
+    public static void main(String[] a) {
+        near(0x800080, Maths.mixColor(0xFF0000, 0x0000FF, 0.5));
+        near(360, Maths.lerpAngle(350, 10, 0.5));
+
+        var s = new SleepTransition(37000, 48000, 4);
+        near(37000, s.visualTime());
+        double prev = 0;
+        while (!s.done()) { s.advance(0.05); if (s.visualTime() < prev) throw new AssertionError("time ran back"); prev = s.visualTime(); }
+        near(48000, s.visualTime());
+
+        var swamp = new Atmosphere(0, 0, 0, 0.2, 0.6, 0, 1);
+        var cherry = new Atmosphere(0xFFFFFF, 0, 0, 0.4, 1, 1, 1);
+        near(0.3, swamp.blend(cherry, 0.5).fogStart());
+        near(0.8, new Atmosphere(0, 0, 0, 0.8, 0.1, 0, 1).fogEnd());
+
+        near(0, CameraPose.lookAt(0, 0, 0, 0, 0, 5).yaw());
+        near(-90, CameraPose.lookAt(0, 0, 0, 5, 0, 0).yaw());
+        near(45, CameraPose.lookAt(0, 5, 0, 0, 0, 5).pitch());
+
+        var v = new PictureView(0, 0, 0, 50);
+        v.pan(4, 0); near(4, v.offsetX()); near(0, v.offsetY());
+        v.pan(-4, 3); near(0, v.offsetX()); near(3 * Math.sin(Math.toRadians(v.pitch())), v.offsetY());
+        v.pan(1000, -3); near(50, Math.hypot(v.offsetX(), v.offsetY() / Math.sin(Math.toRadians(v.pitch()))));
+        v.zoom(1000); near(4, v.size());
+
+        var t = new Trail(2, 0.5, 3);
+        t.add(0, 0, 0, 0); t.add(0.1, 0, 0, 0.1); near(0.1, t.points().getLast().x()); near(2, t.points().size());
+        for (int i = 1; i < 5; i++) t.add(i, 0, 0, i * 0.1);
+        near(3, t.points().size());
+        near(0.5, t.alpha(new Trail.Point(0, 0, 0, 0), 1));
+        t.expire(10); near(0, t.points().size());
+
+        var e = new EnchantStyle(0xFF00FF, 0xFFFF00, 1, 2);
+        near(0xFF00FF, e.color(0)); near(0xFFFF00, e.color(0.5)); near(2, e.outlineWidth(0.5));
+        System.out.println("core OK");
+    }
+}

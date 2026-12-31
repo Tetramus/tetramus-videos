@@ -1,0 +1,66 @@
+package pl.tetramus.bettergraphics.client;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.mojang.logging.LogUtils;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Map;
+import java.util.TreeMap;
+import net.minecraftforge.fml.loading.FMLPaths;
+import pl.tetramus.bettergraphics.core.Atmosphere;
+
+/** User settings, stored in config/bettergraphics.json. */
+public final class Settings {
+    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+    private static Settings instance;
+
+    public boolean sleep = true, atmosphere = true, cinematic = true, contrails = true, enchants = true;
+    public double sleepSeconds = 5;
+    public Map<String, Atmosphere> biomes = defaults();
+
+    public static Settings get() {
+        if (instance == null) instance = load();
+        return instance;
+    }
+
+    private static Path file() { return FMLPaths.CONFIGDIR.get().resolve("bettergraphics.json"); }
+
+    private static Settings load() {
+        try {
+            if (Files.exists(file())) {
+                Settings s = GSON.fromJson(Files.readString(file()), Settings.class);
+                if (s != null) {
+                    if (s.biomes == null) s.biomes = defaults();
+                    s.sleepSeconds = Math.max(0.5, Math.min(30, s.sleepSeconds));
+                    return s;
+                }
+            }
+        } catch (Exception e) {
+            LogUtils.getLogger().warn("Better Graphics: could not read settings, using defaults", e);
+        }
+        return new Settings();
+    }
+
+    public void save() {
+        try {
+            Files.writeString(file(), GSON.toJson(this));
+        } catch (Exception e) {
+            LogUtils.getLogger().warn("Better Graphics: could not save settings", e);
+        }
+    }
+
+    public static Map<String, Atmosphere> defaults() {
+        Map<String, Atmosphere> m = new TreeMap<>();
+        m.put("minecraft:cherry_grove", new Atmosphere(0xF3C6E8, 0x7FD8F0, 0xFFE3F4, 0.15, 1, 0.6, 0.8));
+        m.put("minecraft:swamp", new Atmosphere(0x6E8F62, 0x7F9C86, 0xB9C7A8, 0.02, 0.55, 0.2, 0.8));
+        m.put("minecraft:mangrove_swamp", new Atmosphere(0x7FA07A, 0x86B8A8, 0xD0DCC0, 0.05, 0.65, 0.3, 0.7));
+        m.put("minecraft:desert", new Atmosphere(0xF0D9A8, 0x8CC4EA, 0xFFF3DA, 0.2, 1, 0.9, 0.7));
+        m.put("minecraft:badlands", new Atmosphere(0xE8A878, 0x90BCE0, 0xFFE0C8, 0.15, 1, 0.9, 0.7));
+        m.put("minecraft:jungle", new Atmosphere(0xA9D8B0, 0x6CC4E8, 0xF2FFF2, 0.1, 0.85, 0.5, 0.7));
+        m.put("minecraft:dark_forest", new Atmosphere(0x7A8C8A, 0x7FA0C0, 0xC8CED6, 0.05, 0.7, 0.4, 0.7));
+        m.put("minecraft:pale_garden", new Atmosphere(0xB8BCBC, 0xAEB6BC, 0xDADDDD, 0, 0.45, 0.1, 0.9));
+        m.put("minecraft:snowy_plains", new Atmosphere(0xDCEBF8, 0x9CC8F0, 0xFFFFFF, 0.1, 0.85, 0.9, 0.7));
+        return m;
+    }
+}

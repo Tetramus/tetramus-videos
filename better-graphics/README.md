@@ -1,0 +1,14 @@
+# Better Graphics
+
+Kliencki mod do Minecraft Java 26.3 (Forge 66+). Kod własny, inspirowany pomysłami znanych modów vanilla+.
+
+- **Płynny sen**: niebo przewija się do rana zamiast przeskakiwać
+- **Atmosfera biomów**: własna mgła, niebo, chmury i gwiazdy dla każdego biomu, z edytorem na żywo
+- **Filmowe interakcje**: kamera podjeżdża do używanego bloku, rozbłysk przy zaklinaniu
+- **Tryb zdjęć**: izometryczny widok świata z zapisem zrzutu
+- **Smugi**: za elytrą, kulkami XP i allayami
+- **Obrys zaklęć**: pulsujący kontur zaklętych przedmiotów
+
+Klawisze: `B` ustawienia, `H` tryb zdjęć. Ustawienia: `config/bettergraphics.json`.
+
+Budowanie (JDK 25): `./gradlew build`, wynik w `build/libs`.

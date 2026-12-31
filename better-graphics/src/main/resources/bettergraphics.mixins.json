@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "package": "pl.tetramus.bettergraphics.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "minVersion": "0.8.5",
+  "client": ["CameraMixin", "ClientClockInstanceMixin", "ClientClockManagerMixin", "FogRendererMixin", "ItemLayerMixin", "LevelExtractorMixin", "ScreenMixin", "SkyRendererMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
