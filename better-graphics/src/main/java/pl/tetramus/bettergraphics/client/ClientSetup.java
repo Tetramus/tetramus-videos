@@ -70,6 +70,7 @@ public final class ClientSetup {
 
     private static void tick(Minecraft mc) {
         if (mc.player == null || mc.level == null) return;
+        Hands.afterTick();
         SleepController.tick(mc.player);
         CinematicController.tick(mc, mc.player);
         while (SETTINGS.consumeClick()) mc.gui.setScreen(new SettingsScreen());

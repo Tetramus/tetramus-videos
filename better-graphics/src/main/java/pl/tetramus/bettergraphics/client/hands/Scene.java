@@ -82,6 +82,9 @@ abstract class Scene {
 
     void tick() {}
 
+    /** Runs once the blocks of the world have had their own tick. */
+    void afterTick() {}
+
     /** 0 to 1 while both hands reach for the focus. */
     double embrace() { return 0; }
 

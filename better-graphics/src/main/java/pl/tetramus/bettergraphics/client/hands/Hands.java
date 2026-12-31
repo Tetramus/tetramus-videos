@@ -49,6 +49,11 @@ public final class Hands {
         return s == null || s.scene() == null ? null : s.scene().shot(player);
     }
 
+    public static void afterTick() {
+        HandScreen<?> s = screen();
+        if (s != null && s.scene() != null && Minecraft.getInstance().level != null) s.scene().afterTick();
+    }
+
     static void openOrdinary(Screen screen) {
         ordinary = screen;
         Minecraft.getInstance().gui.setScreen(screen);

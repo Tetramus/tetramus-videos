@@ -15,6 +15,7 @@ import net.minecraft.world.inventory.EnchantmentMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.level.block.entity.EnchantingTableBlockEntity;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 import pl.tetramus.bettergraphics.client.EnchantEffects;
@@ -37,6 +38,14 @@ final class EnchantingScene extends Scene {
     }
 
     private EnchantmentMenu menu() { return (EnchantmentMenu) screen.getMenu(); }
+
+    /** The game closes the book when the player is three blocks away, which is still within reach of the table. */
+    @Override
+    void afterTick() {
+        if (!(mc.level.getBlockEntity(pos) instanceof EnchantingTableBlockEntity book)) return;
+        book.open = Math.min(1, book.oOpen + 0.1F);
+        book.tRot = (float) Math.atan2(front.z, front.x);
+    }
 
     @Override double[] view() { return new double[] {0, 1.72, 1.42, 0, 1.28, 0}; }
 
