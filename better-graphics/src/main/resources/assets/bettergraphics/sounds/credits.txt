@@ -1,0 +1,6 @@
+From OpenGameArt.org, released as CC0 (public domain), shortened and made mono:
+
+anvil_swing.ogg    "RPG Sound Pack" by artisticdude                           https://opengameart.org/content/rpg-sound-pack
+
+The furnace sounds are made by tools/sounds.py.
+The sounds of the anvil's blow and of enchanting are the game's own ones, named in sounds.json; no copies of them are in the mod.

@@ -1,0 +1,180 @@
+{
+  "furnace_put": {
+    "subtitle": "bettergraphics.subtitle.furnace_put",
+    "sounds": [
+      "bettergraphics:furnace_put"
+    ]
+  },
+  "furnace_fuel": {
+    "subtitle": "bettergraphics.subtitle.furnace_fuel",
+    "sounds": [
+      "bettergraphics:furnace_fuel"
+    ]
+  },
+  "furnace_ignite": {
+    "subtitle": "bettergraphics.subtitle.furnace_ignite",
+    "sounds": [
+      "bettergraphics:furnace_ignite"
+    ]
+  },
+  "furnace_fire": {
+    "subtitle": "bettergraphics.subtitle.furnace_fire",
+    "sounds": [
+      "bettergraphics:furnace_fire"
+    ]
+  },
+  "enchant_place": {
+    "subtitle": "bettergraphics.subtitle.enchant_place",
+    "sounds": [
+      {
+        "name": "minecraft:block/end_portal/eyeplace1",
+        "volume": 1,
+        "pitch": 1.1
+      },
+      {
+        "name": "minecraft:block/end_portal/eyeplace2",
+        "volume": 1,
+        "pitch": 1.1
+      },
+      {
+        "name": "minecraft:block/end_portal/eyeplace3",
+        "volume": 1,
+        "pitch": 1.1
+      }
+    ]
+  },
+  "enchant_lapis": {
+    "subtitle": "bettergraphics.subtitle.enchant_lapis",
+    "sounds": [
+      {
+        "name": "minecraft:block/amethyst_cluster/place1",
+        "volume": 1,
+        "pitch": 1.1
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/place2",
+        "volume": 1,
+        "pitch": 1.1
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/place3",
+        "volume": 1,
+        "pitch": 1.1
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/place4",
+        "volume": 1,
+        "pitch": 1.1
+      }
+    ]
+  },
+  "enchant_hover": {
+    "subtitle": "bettergraphics.subtitle.enchant_hover",
+    "sounds": [
+      {
+        "name": "minecraft:block/amethyst_cluster/place1",
+        "volume": 1,
+        "pitch": 1
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/place2",
+        "volume": 1,
+        "pitch": 1
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/place3",
+        "volume": 1,
+        "pitch": 1
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/place4",
+        "volume": 1,
+        "pitch": 1
+      }
+    ]
+  },
+  "enchant_done": {
+    "subtitle": "bettergraphics.subtitle.enchant_done",
+    "sounds": [
+      {
+        "name": "minecraft:block/beacon/power1",
+        "volume": 0.9,
+        "pitch": 1.25
+      },
+      {
+        "name": "minecraft:block/beacon/power2",
+        "volume": 0.9,
+        "pitch": 1.25
+      },
+      {
+        "name": "minecraft:block/beacon/power3",
+        "volume": 0.9,
+        "pitch": 1.25
+      }
+    ]
+  },
+  "anvil_swing": {
+    "subtitle": "bettergraphics.subtitle.anvil_swing",
+    "sounds": [
+      "bettergraphics:anvil_swing"
+    ]
+  },
+  "anvil_hit": {
+    "subtitle": "bettergraphics.subtitle.anvil_hit",
+    "sounds": [
+      {
+        "name": "minecraft:random/anvil_land",
+        "volume": 0.9,
+        "pitch": 0.9
+      }
+    ]
+  },
+  "anvil_thud": {
+    "sounds": [
+      {
+        "name": "minecraft:block/heavy_core/break1",
+        "volume": 1,
+        "pitch": 0.6
+      },
+      {
+        "name": "minecraft:block/heavy_core/break2",
+        "volume": 1,
+        "pitch": 0.6
+      },
+      {
+        "name": "minecraft:block/heavy_core/break3",
+        "volume": 1,
+        "pitch": 0.6
+      },
+      {
+        "name": "minecraft:block/heavy_core/break4",
+        "volume": 1,
+        "pitch": 0.6
+      }
+    ]
+  },
+  "enchant_note": {
+    "sounds": [
+      {
+        "name": "minecraft:block/amethyst_cluster/break1",
+        "volume": 1,
+        "pitch": 1
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/break2",
+        "volume": 1,
+        "pitch": 1
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/break3",
+        "volume": 1,
+        "pitch": 1
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/break4",
+        "volume": 1,
+        "pitch": 1
+      }
+    ]
+  }
+}
