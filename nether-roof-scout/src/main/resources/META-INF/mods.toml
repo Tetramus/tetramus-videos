@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[66,)"
+license="MIT"
+clientSideOnly=true
+
+[[mods]]
+modId="netherroofscout"
+version="1.0.0"
+displayName="Nether Roof Scout"
+description='''Autopilot po dachu Netheru, który szuka farm i baz i zaznacza je na mapie.'''
+
+[[dependencies.netherroofscout]]
+    modId="forge"
+    mandatory=true
+    versionRange="[66,)"
+    ordering="NONE"
+    side="CLIENT"
+
+[[dependencies.netherroofscout]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[26.3,26.4)"
+    ordering="NONE"
+    side="CLIENT"
