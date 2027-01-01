@@ -26,7 +26,7 @@ void main() {
         all += weight;
     }
     vec2 off = (texCoord - sunCoord) * vec2(aspect, 1.0);
-    float ray = sum / all * exp(-length(off) * 0.9);
-    if (texture(DepthSampler, texCoord).r <= 0.0) ray *= 0.38;
+    float ray = 1.5 * sum / all * exp(-length(off) * 0.8);
+    if (texture(DepthSampler, texCoord).r <= 0.0) ray *= 0.24;
     fragColor = vec4(ray, 0.0, 0.0, 1.0);
 }
