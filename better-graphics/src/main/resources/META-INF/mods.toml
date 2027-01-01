@@ -4,9 +4,11 @@ license="All Rights Reserved"
 clientSideOnly=true
 [[mods]]
 modId="bettergraphics"
-version="1.6.1"
+version="1.6.2"
 displayName="Better Graphics"
 authors="Tetramus"
+logoFile="bettergraphics_logo.png"
+logoBlur=false
 displayTest="IGNORE_ALL_VERSION"
 description='''Smooth sleeping, biome atmospheres, cinematic block interactions, isometric picture mode, flight contrails and enchantment outlines in one mod.'''
 [[dependencies.bettergraphics]]
