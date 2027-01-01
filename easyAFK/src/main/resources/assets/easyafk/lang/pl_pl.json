@@ -1,0 +1,16 @@
+{
+  "easyafk.spawned": "%s stoi teraz tutaj AFK.",
+  "easyafk.removed": "Usunięto gracza %s.",
+  "easyafk.attack_on": "%s atakuje teraz to, na co patrzy.",
+  "easyafk.attack_off": "%s przestał atakować.",
+  "easyafk.list_empty": "Nie ma żadnych fejkowych graczy.",
+  "easyafk.list_entry": "%s – %s %s %s (%s)",
+  "easyafk.inventory": "%s – ekwipunek",
+  "easyafk.died": "%s zginął i został usunięty.",
+  "easyafk.error.name": "Nick musi mieć 3-16 znaków: litery, cyfry lub _.",
+  "easyafk.error.taken": "Nick %s jest już zajęty.",
+  "easyafk.error.limit": "Masz już maksymalną liczbę fejkowych graczy (%s).",
+  "easyafk.error.not_found": "Nie masz fejkowego gracza o nicku %s.",
+  "easyafk.error.name_needed": "Z konsoli trzeba podać nick.",
+  "easyafk.error.not_yours": "Ten fejkowy gracz nie należy do ciebie."
+}

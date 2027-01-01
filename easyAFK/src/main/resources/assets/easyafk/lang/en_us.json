@@ -1,0 +1,16 @@
+{
+  "easyafk.spawned": "%s is now AFKing here.",
+  "easyafk.removed": "Removed %s.",
+  "easyafk.attack_on": "%s now attacks whatever it is looking at.",
+  "easyafk.attack_off": "%s stopped attacking.",
+  "easyafk.list_empty": "There are no fake players.",
+  "easyafk.list_entry": "%s – %s %s %s (%s)",
+  "easyafk.inventory": "%s – inventory",
+  "easyafk.died": "%s died and was removed.",
+  "easyafk.error.name": "A name must be 3-16 characters: letters, digits or _.",
+  "easyafk.error.taken": "The name %s is already in use.",
+  "easyafk.error.limit": "You already have the maximum number of fake players (%s).",
+  "easyafk.error.not_found": "You have no fake player named %s.",
+  "easyafk.error.name_needed": "The console has to give a name.",
+  "easyafk.error.not_yours": "This fake player is not yours."
+}
