@@ -154,21 +154,23 @@ public final class HandScreen<T extends AbstractContainerMenu> extends AbstractC
 
     /** Takes the floating hammer, swings it once and lets it float again. */
     private void hammer(Brush b, double t, double sign, Vec3 shoulder, boolean lefty) {
-        Vec3[] blow = scene.blow(t, sign), tool = scene.tool(b.time);
+        Vec3[] blow = scene.blow(t * scene.blowSeconds(), sign), tool = scene.tool(b.time);
         Vec3 fist = blow[0], along = blow[1], hit = blow[2];
         if (tool != null) {
             double held = Maths.smoothstep(t / 0.25) * Maths.smoothstep((1 - t) / 0.25);
-            // Both ends of the head are alike, so it takes the shorter turn.
-            Vec3 from = tool[2].dot(hit) < 0 ? tool[2].scale(-1) : tool[2];
             fist = tool[0].lerp(fist, held);
             along = tool[1].lerp(along, held).normalize();
-            hit = from.lerp(hit, held);
-            hit = hit.subtract(along.scale(hit.dot(along))).normalize();
+            // Turns around the handle from where the face looks while floating.
+            Vec3 from = across(tool[2], along), to = across(hit, along);
+            double turn = held * Math.atan2(along.dot(from.cross(to)), from.dot(to));
+            hit = from.scale(Math.cos(turn)).add(along.cross(from).scale(Math.sin(turn)));
         }
         hand = fist;
         Arms.draw(b, lefty, fist, shoulder);
         Hammer.draw(b, fist, along, hit, HAMMER);
     }
+
+    private static Vec3 across(Vec3 v, Vec3 axis) { return v.subtract(axis.scale(v.dot(axis))).normalize(); }
 
     // --- State the drawing asks for
 

@@ -46,5 +46,17 @@
     "sounds": [
       "bettergraphics:enchant_done"
     ]
+  },
+  "anvil_swing": {
+    "subtitle": "bettergraphics.subtitle.anvil_swing",
+    "sounds": [
+      "bettergraphics:anvil_swing"
+    ]
+  },
+  "anvil_hit": {
+    "subtitle": "bettergraphics.subtitle.anvil_hit",
+    "sounds": [
+      "bettergraphics:anvil_hit"
+    ]
   }
 }

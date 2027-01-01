@@ -238,32 +238,25 @@ for i in range(16):  # small angular signs between the rings
 r.ellipse((44, 44, 83, 83), fill=(0, 0, 0, 0)); r.ellipse((44, 44, 83, 83), outline=(255, 255, 255, 255), width=2)
 rune.save(OUT + "fx/rune.png")
 disc = Image.new("RGBA", (64, 64)); ImageDraw.Draw(disc).ellipse((0, 0, 63, 63), fill=(255, 255, 255, 255)); disc.save(OUT + "fx/disc.png")
+yy, xx = np.mgrid[0:128, 0:128]; rr = np.hypot(xx - 63.5, yy - 63.5) / 63.5
+ring = np.full((128, 128, 4), 255.0); ring[..., 3] = 255 * np.where(rr < 0.9, np.clip((rr - 0.6) / 0.3, 0, 1) ** 3, np.clip((1 - rr) / 0.1, 0, 1))
+Image.fromarray(ring.astype("uint8")).save(OUT + "fx/ring.png")
+ax, ay = np.abs(xx - 63.5) / 63.5, np.abs(yy - 63.5) / 63.5
+rays = sum(np.clip(1 - p, 0, 1) ** 2 * np.exp(-(q / (0.035 * np.clip(1.05 - p, 0.05, 1))) ** 2) for p, q in ((ax, ay), (ay, ax), ((ax + ay) * 0.95, np.abs(ax - ay) * 0.9)))
+flare = np.full((128, 128, 4), 255.0); flare[..., 3] = 255 * np.clip(np.exp(-(rr / 0.3) ** 2) + rays, 0, 1) * np.clip((1 - rr) / 0.1, 0, 1)
+Image.fromarray(flare.astype("uint8")).save(OUT + "fx/flare.png")
 
-# --- Materials of the smith's hammer in one strip: steel side (32 px), steel face, gold, wood, leather, rune gem (16 px each)
-ham = np.zeros((16, 112, 3))
-def tile(x, w, base, grain, edge=True):
-    t = np.ones((16, w, 3)) * rgb(base)
-    t *= (1 + np.round(rng.uniform(-1, 1, (16, w)) * 2) / 2 * grain)[..., None] * np.linspace(1.08, 0.9, 16)[:, None, None]
-    if edge:
-        t[0] *= 1.25; t[:, 0] *= 1.15; t[-1] *= 0.7; t[:, -1] *= 0.78
-    ham[:, x:x + w] = t
-    return ham[:, x:x + w]
-t = tile(0, 32, 0x8E98AE, 0.05)
-for x, y, n in ((5, 4, 4), (20, 10, 5), (13, 6, 3), (25, 3, 3)):  # scratches
-    for i in range(n): t[y + i // 2, x + i] *= 1.25; t[y + 1 + i // 2, x + i] *= 0.8
-t = tile(32, 16, 0xB4BDCF, 0.04); t[3:13, 3:13] *= 1.1; t[3, 3:13] *= 0.8; t[3:13, 3] *= 0.8; t[12, 3:13] *= 1.1
-t = tile(48, 16, 0xE8AE3C, 0.05); t[3:5] *= 1.15
-t = tile(64, 16, 0x7A4A2A, 0.03)
-for x in (3, 7, 8, 12): t[:, x] *= 0.82
-t = tile(80, 16, 0x8E3128, 0.04)
-for y in range(16):
-    for x in range(16):
-        if (x + y) % 5 == 0: t[y, x] *= 0.6
-        if (x + y) % 5 == 1: t[y, x] *= 1.15
-t = tile(96, 16, 0x8A4DF0, 0.05)
-for y in range(16):
-    for x in range(16):
-        d = abs(x - 7.5) + abs(y - 7.5)
-        if 4 <= d < 5.5: t[y, x] = rgb(0xF2D6FF)
-        elif d < 2: t[y, x] = rgb(0xFFFFFF)
-Image.fromarray(np.clip(ham, 0, 255).astype("uint8")).convert("RGBA").save(OUT + "fx/hammer.png")
+# --- The smith's hammer: every pixel is one pixel of the model. Parts as (left, top) and their rows of colours
+ham = Image.new("RGBA", (16, 16)); iron = {"c": 0xBDC0C4, "a": 0x94979C, "e": 0x8A8D92, "d": 0x686B71, "k": 0x54575D, "b": 0x8C6A35, "n": 0x6E5026, "o": 0x50391A}
+def part(left, top, *rows):
+    for y, row in enumerate(rows):
+        for x, c in enumerate(row): ham.putpixel((left + x, top + y), (*[int(v) for v in rgb(iron[c])], 255))
+part(0, 0, "cccc", "aeaa", "dddk")   # block, side
+part(4, 0, "caac", "eaac", "caec")   # block, top
+part(8, 0, "ccc", "cae", "add")      # block, striking face
+part(0, 4, "de")                     # narrow back, side
+part(4, 4, "ea", "aa", "ea")         # narrow back, top
+part(8, 4, "dda")                    # narrow back, end
+part(12, 0, "b", "n", "b", "b", "n", "b", "n", "o", "n", "o")  # handle
+part(13, 0, "n")                     # handle, end
+ham.save(OUT + "fx/hammer.png")

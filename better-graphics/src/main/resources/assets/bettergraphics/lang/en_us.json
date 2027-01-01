@@ -75,7 +75,7 @@
   "bettergraphics.cloudThickness": "Thickness",
   "bettergraphics.cloudSpacing": "Spacing",
   "bettergraphics.cloudSoft": "Soft edges",
-  "bettergraphics.sounds": "Furnace and enchanting sounds",
+  "bettergraphics.sounds": "Furnace, anvil and enchanting sounds",
   "bettergraphics.subtitle.furnace_put": "Loading a furnace",
   "bettergraphics.subtitle.furnace_fuel": "Adding fuel",
   "bettergraphics.subtitle.furnace_ignite": "Furnace lights up",
@@ -83,5 +83,7 @@
   "bettergraphics.subtitle.enchant_place": "Item floats up",
   "bettergraphics.subtitle.enchant_lapis": "Lapis rings",
   "bettergraphics.subtitle.enchant_hover": "Runes whisper",
-  "bettergraphics.subtitle.enchant_done": "Enchantment bursts"
+  "bettergraphics.subtitle.enchant_done": "Enchantment bursts",
+  "bettergraphics.subtitle.anvil_swing": "Hammer swings",
+  "bettergraphics.subtitle.anvil_hit": "Hammer strikes the anvil"
 }

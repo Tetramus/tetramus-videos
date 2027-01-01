@@ -75,7 +75,7 @@
   "bettergraphics.cloudThickness": "Grubość chmur",
   "bettergraphics.cloudSpacing": "Odstęp warstw",
   "bettergraphics.cloudSoft": "Miękkie brzegi",
-  "bettergraphics.sounds": "Dźwięki pieca i zaklinania",
+  "bettergraphics.sounds": "Dźwięki pieca, kowadła i zaklinania",
   "bettergraphics.subtitle.furnace_put": "Wkładanie do pieca",
   "bettergraphics.subtitle.furnace_fuel": "Wrzucanie opału",
   "bettergraphics.subtitle.furnace_ignite": "Piec się rozpala",
@@ -83,5 +83,7 @@
   "bettergraphics.subtitle.enchant_place": "Przedmiot się unosi",
   "bettergraphics.subtitle.enchant_lapis": "Brzęk lazurytu",
   "bettergraphics.subtitle.enchant_hover": "Szept run",
-  "bettergraphics.subtitle.enchant_done": "Rozbłysk zaklęcia"
+  "bettergraphics.subtitle.enchant_done": "Rozbłysk zaklęcia",
+  "bettergraphics.subtitle.anvil_swing": "Zamach młotem",
+  "bettergraphics.subtitle.anvil_hit": "Młot uderza w kowadło"
 }

@@ -8,7 +8,7 @@ Kliencki mod do Minecraft Java 26.3 (Forge 66+). Kod własny, inspirowany pomys�
 - **Kolorowe światło**: barwa bloków, trzymanych przedmiotów i świecących mobów; światło bloków nie przechodzi przez ściany, a witraże je barwią
 - **Promienie słońca**: smugi światła zasłaniane przez drzewa i góry, w nocy delikatne od księżyca
 - **Filmowe interakcje**: kamera podjeżdża do bloku, a ty używasz go rękami swojej postaci, bez szarego menu
-  - crafting, stół do zaklinania (kręgi run, promień i iskry), kowadło (młot 3D, który unosi się obok i sam wraca na miejsce), przecinarka i piecyki
+  - crafting, stół do zaklinania (kręgi run, promień i iskry), kowadło (kowalski młot 3D: zamach zza ramienia, błysk, iskry i fala uderzenia), przecinarka i piecyki
   - przycisk „Zwykłe menu" przywraca okno z gry, na przykład dla księgi receptur
   - nowe dźwięki pieca i zaklinania (można je wyłączyć na stronie „Filmowe interakcje")
 - **Plecak**: ekwipunek i skrzynie jako plecak 3D przed graczem (w trybie kreatywnym zostaje zwykły ekwipunek)

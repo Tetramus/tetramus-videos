@@ -66,7 +66,8 @@ public final class Blasts {
     private static final List<Blast> BLASTS = new ArrayList<>();
     private static final List<Piece> PIECES = new ArrayList<>();
     private static final Random RANDOM = new Random();
-    private static double clock;
+    private static final double JOLT_SECONDS = 0.35;
+    private static double clock, jolt, jolted = -10;
     private static long last;
 
     private Blasts() {}
@@ -140,10 +141,16 @@ public final class Blasts {
         PIECES.add(new Piece(body, state, origin, new Vector3f((float) RANDOM.nextGaussian(), (float) RANDOM.nextGaussian(), 0.3f).normalize()));
     }
 
+    /** Shakes the camera once, as a blow nearby does. */
+    public static void jolt(double power) {
+        jolt = power;
+        jolted = clock;
+    }
+
     /** Small, quickly fading camera shake. */
     public static CameraPose shake(CameraPose p) {
-        if (!Settings.get().blastShake || BLASTS.isEmpty()) return p;
-        double power = 0;
+        if (!Settings.get().blastShake) return p;
+        double calm = Math.max(0, 1 - (clock - jolted) / JOLT_SECONDS), power = jolt * calm * calm;
         for (Blast b : BLASTS) {
             double age = (clock - b.born) / SHAKE_SECONDS;
             double near = 1 - b.at.distanceTo(new Vec3(p.x(), p.y(), p.z())) / (b.radius * 8);

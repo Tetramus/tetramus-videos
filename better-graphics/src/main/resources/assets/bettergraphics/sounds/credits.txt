@@ -4,5 +4,7 @@ enchant_done.ogg   "Fantasy Magic Spell" by Almitory                          ht
 enchant_place.ogg  "Magic Words + Healing Sound Effect" by Spring Spring      https://opengameart.org/content/magic-words-healing-sound-effect
 enchant_lapis.ogg  "Bell dings/chimes" by PWL                                 https://opengameart.org/content/bell-dingschimes
 enchant_hover.ogg  "Magic Spell SFX" by JaggedStone                           https://opengameart.org/content/magic-spell-sfx
+anvil_hit.ogg      "Blacksmith's Hammer" by VishwaJai, mixed with "Impact Sounds" by Kenney (kenney.nl)
+anvil_swing.ogg    "RPG Sound Pack" by artisticdude                           https://opengameart.org/content/rpg-sound-pack
 
 The furnace sounds are made by tools/sounds.py.
