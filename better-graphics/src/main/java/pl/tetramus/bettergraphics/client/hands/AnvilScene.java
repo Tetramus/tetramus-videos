@@ -7,11 +7,13 @@ import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ServerboundRenameItemPacket;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Util;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.inventory.AnvilMenu;
@@ -21,6 +23,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 import pl.tetramus.bettergraphics.client.Blasts;
 import pl.tetramus.bettergraphics.client.EnchantEffects;
+import pl.tetramus.bettergraphics.client.Settings;
 import pl.tetramus.bettergraphics.core.Maths;
 
 /** Items lie on the anvil, the new name is typed above them and a hammer blow finishes the work. */
@@ -31,6 +34,8 @@ final class AnvilScene extends Scene {
     private EditBox name;
     private ItemStack named = ItemStack.EMPTY;
     private double struck = -10;
+    private static double hitAt = -10;
+    private static Vec3 hitSpot = Vec3.ZERO;
     private boolean pending, all, swung;
 
     AnvilScene(LocalPlayer player, BlockPos pos, Direction facing) { super(pos, side(player, pos, facing.getClockWise().getAxis())); }
@@ -129,12 +134,24 @@ final class AnvilScene extends Scene {
 
     private void hit() {
         pending = false;
-                Blasts.jolt(0.8);
-        sound("anvil_hit", 0.9, 0.96 + mc.player.getRandom().nextDouble() * 0.08);
+        Blasts.jolt(0.8);
+        double pitch = 0.96 + mc.player.getRandom().nextDouble() * 0.08;
+        sound("anvil_hit", 1, pitch);
+        sound("anvil_thud", 1, pitch);
+        if (Settings.get().sounds) {
+            hitAt = now();
+            hitSpot = Vec3.atCenterOf(pos);
+        }
         // The slot is clicked in the next tick, outside of drawing.
         mc.execute(() -> {
             if (mc.gui.screen() == screen && slot(2).hasItem()) screen.click(slot(2), all ? ContainerInput.QUICK_MOVE : ContainerInput.PICKUP);
         });
+    }
+
+    /** The game's own sound of a used anvil is three knocks; after one blow of the hammer it would be wrong. */
+    static boolean replaces(SoundInstance sound) {
+        return now() - hitAt < 1.5 && sound.getIdentifier().equals(SoundEvents.ANVIL_USE.location())
+                && hitSpot.distanceToSqr(sound.getX(), sound.getY(), sound.getZ()) < 1;
     }
 
     @Override

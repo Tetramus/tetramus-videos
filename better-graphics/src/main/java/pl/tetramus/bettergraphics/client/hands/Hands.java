@@ -99,4 +99,7 @@ public final class Hands {
         light = LightCoordsUtil.withBlock(light, Math.max(9, LightCoordsUtil.block(light)));
         screen.draw(new Brush(out, lens, view.pos, light, Util.getNanos() / 1e9));
     }
+
+    /** Whether a sound of the game would double one of the mod's own. */
+    public static boolean mutes(net.minecraft.client.resources.sounds.SoundInstance sound) { return AnvilScene.replaces(sound); }
 }

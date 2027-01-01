@@ -28,6 +28,9 @@ final class EnchantingScene extends Scene {
     private static final double[][] CIRCLES = {{-0.5, 1.42}, {0, 1.83}, {0.5, 1.42}};
     private double done = -10;
     private boolean enchanted = true;
+    /** Pitches of a major chord, from the base note to the octave. */
+    private static final double[] NOTES = {0.9, 1.134, 1.348, 1.8};
+    private int note = NOTES.length;
     private int items = -1, lapis = -1, circled = -1;
 
     /** The book turns towards the player, so the camera comes from there too. */
@@ -67,8 +70,10 @@ final class EnchantingScene extends Scene {
     void draw(Brush b, @Nullable Spot hover) {
         double age = b.time - done;
         int over = hover == null ? -1 : hover.option();
-        if (over >= 0 && over != circled && affordable(over)) sound("enchant_hover", 0.5, 1 + over * 0.13);
+        if (over >= 0 && over != circled && affordable(over)) sound("enchant_hover", 0.4, NOTES[over]);
         circled = over;
+        // Crystal notes climb while the spell bursts; the game itself adds its own sound of the table.
+        while (note < NOTES.length && age >= 0.1 + note * 0.13) sound("enchant_note", 0.55 + note * 0.07, NOTES[note++]);
         EnchantmentNames.getInstance().initSeed(menu().getEnchantmentSeed());
         var names = new ArrayList<net.minecraft.util.FormattedCharSequence>();
         for (int i = 0; i < 3; i++) names.add(Language.getInstance().getVisualOrder(EnchantmentNames.getInstance().getRandomName(mc.font, 70)));
@@ -142,7 +147,8 @@ final class EnchantingScene extends Scene {
         boolean now = stack.isEmpty() || EnchantmentHelper.hasAnyEnchantments(stack);
         if (now && !enchanted && !stack.isEmpty()) {
             done = Util.getNanos() / 1e9;
-            sound("enchant_done", 0.9, 1);
+            sound("enchant_done", 0.8, 1);
+            note = 0;
         }
         int count = stack.getCount(), gems = slot(1).getItem().getCount();
         if (items == 0 && count > 0) sound("enchant_place", 0.7, 1);

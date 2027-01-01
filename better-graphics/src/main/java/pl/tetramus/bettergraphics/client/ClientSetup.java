@@ -8,6 +8,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraftforge.client.event.sound.PlaySoundEvent;
 import net.minecraftforge.client.event.AddGuiOverlayLayersEvent;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
@@ -41,6 +42,9 @@ public final class ClientSetup {
         });
         RenderHandEvent.BUS.addListener(event -> PictureMode.active() || Hands.screen() != null || CinematicController.active() || SleepController.holdingCamera());
         ScreenEvent.Opening.BUS.addListener(event -> { event.setNewScreen(Hands.replace(event.getNewScreen())); });
+        PlaySoundEvent.BUS.addListener(event -> {
+            if (Hands.mutes(event.getOriginalSound())) event.setSound(null);
+        });
         RenderHighlightEvent.Block.BUS.addListener(event -> Hands.screen() != null);
         ViewportEvent.ComputeFov.BUS.addListener(event -> {
             if (event.usedConfiguredFov()) event.setFOV(CinematicController.fov(event.getFOV()));

@@ -36,8 +36,6 @@ final class CraftingScene extends Scene {
             } else if (s.slot().hasItem()) {
                 double turn = Math.sin(b.time * 1.3) * 0.35, big = s.same(hover) ? 0.36 : 0.3;
                 Vec3 r = right.scale(Math.cos(turn)).add(front.scale(Math.sin(turn))), at = s.at().add(0, 0.015 * Math.sin(b.time * 2), 0);
-                b.glow(Brush.RUNE, at.subtract(front.scale(0.12)), b.camRight, b.camUp, big * 0.75, big * 0.75, s.same(hover) ? 0xB0FFD27A : 0x70FFD27A);
-                b.glow(Brush.DISC, at.subtract(front.scale(0.13)), b.camRight, b.camUp, big * 0.74, big * 0.74, 0x40301408);
                 b.item(s.slot().getItem(), at, r, Brush.UP, big);
                 if (s.slot().getItem().getCount() > 1) {
                     b.centred(net.minecraft.network.chat.Component.literal("×" + s.slot().getItem().getCount()), at.add(b.camRight.scale(0.22)).add(b.camUp.scale(-0.1)), b.camRight, b.camUp, 0.008, -1);
