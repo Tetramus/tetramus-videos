@@ -31,7 +31,7 @@ import pl.tetramus.bettergraphics.core.Maths;
  * It uses the same menu and sends the same clicks as the ordinary screen, so servers notice no difference.
  */
 public final class HandScreen<T extends AbstractContainerMenu> extends AbstractContainerScreen<T> {
-    private static final double HAMMER = 0.9;
+    static final double HAMMER = 0.9;
     private static final int AWAY = -10000;
     private final Screen ordinary;
     private final @Nullable Scene scene;
@@ -138,7 +138,7 @@ public final class HandScreen<T extends AbstractContainerMenu> extends AbstractC
         hand = hand == null || hand.distanceTo(target) > 3 ? restWork : hand.lerp(target, Maths.approach(20, seconds));
         Vec3 other = restOther.lerp(focus.subtract(b.camRight.scale(sign * 0.2)).subtract(0, 0.05, 0), embrace);
         if (strike >= 0) {
-            hammer(b, strike, sign, shoulderWork, lefty, focus);
+            hammer(b, strike, sign, shoulderWork, lefty);
         } else {
             Arms.draw(b, lefty, hand, shoulderWork);
             Vec3[] tool = scene.tool(b.time);
@@ -152,21 +152,17 @@ public final class HandScreen<T extends AbstractContainerMenu> extends AbstractC
         Arms.draw(b, !lefty, other, shoulderOther);
     }
 
-    /** Takes the floating hammer, swings it once: up, down at 60 %, and lets it float again. */
-    private void hammer(Brush b, double t, double sign, Vec3 shoulder, boolean lefty, Vec3 focus) {
-        double lift = t < 0.35 ? Maths.smoothstep(t / 0.35) : t < 0.6 ? 1 - Math.pow((t - 0.35) / 0.25, 2) : 0.25 * Maths.smoothstep((t - 0.6) / 0.4);
-        Vec3 fist = focus.add(b.camRight.scale(sign * 0.3)).add(b.camUp.scale(-0.05 + lift * 0.17)).add(b.camBack.scale(0.12));
-        double a = Math.toRadians(sign * (75 - lift * 85));
-        Vec3 along = b.camUp.scale(Math.cos(a)).subtract(b.camRight.scale(Math.sin(a)));
-        // A slight turn shows more than one side of the head.
-        Vec3 hit = b.camRight.scale(-sign * Math.cos(a)).subtract(b.camUp.scale(sign * Math.sin(a)));
-        hit = hit.scale(0.9).add(b.camBack.scale(0.44)).normalize();
-        Vec3[] tool = scene.tool(b.time);
+    /** Takes the floating hammer, swings it once and lets it float again. */
+    private void hammer(Brush b, double t, double sign, Vec3 shoulder, boolean lefty) {
+        Vec3[] blow = scene.blow(t, sign), tool = scene.tool(b.time);
+        Vec3 fist = blow[0], along = blow[1], hit = blow[2];
         if (tool != null) {
             double held = Maths.smoothstep(t / 0.25) * Maths.smoothstep((1 - t) / 0.25);
+            // Both ends of the head are alike, so it takes the shorter turn.
+            Vec3 from = tool[2].dot(hit) < 0 ? tool[2].scale(-1) : tool[2];
             fist = tool[0].lerp(fist, held);
             along = tool[1].lerp(along, held).normalize();
-            hit = tool[2].lerp(hit, held);
+            hit = from.lerp(hit, held);
             hit = hit.subtract(along.scale(hit.dot(along))).normalize();
         }
         hand = fist;

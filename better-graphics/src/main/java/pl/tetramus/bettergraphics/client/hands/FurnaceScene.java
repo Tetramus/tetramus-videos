@@ -12,7 +12,7 @@ import pl.tetramus.bettergraphics.client.EnchantEffects;
 /** Food goes into the upper opening, fuel into the fire below; the finished item waits at the right. */
 final class FurnaceScene extends Scene {
     private static final int FIRE_TICKS = 46;
-    private final int[] counts = {-1, -1, -1};
+    private final int[] counts = {-1, -1};
     private boolean lit;
     private int fire;
 
@@ -48,7 +48,6 @@ final class FurnaceScene extends Scene {
         boolean first = counts[0] < 0, burning = ((AbstractFurnaceMenu) screen.getMenu()).isLit();
         if (more(0) && !first) sound("furnace_put", 0.7, 1);
         if (more(1) && !first) sound("furnace_fuel", 0.8, 1);
-        if (more(2) && !first) sound("furnace_done", 0.6, 1);
         if (burning && !lit && !first) sound("furnace_ignite", 0.8, 1);
         // Overlapping pieces make one steady fire.
         fire = burning ? lit || first ? fire - 1 : 12 : 0;

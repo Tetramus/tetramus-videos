@@ -23,12 +23,6 @@
       "bettergraphics:furnace_fire"
     ]
   },
-  "furnace_done": {
-    "subtitle": "bettergraphics.subtitle.furnace_done",
-    "sounds": [
-      "bettergraphics:furnace_done"
-    ]
-  },
   "enchant_place": {
     "subtitle": "bettergraphics.subtitle.enchant_place",
     "sounds": [

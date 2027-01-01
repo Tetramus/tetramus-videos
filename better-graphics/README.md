@@ -10,7 +10,7 @@ Kliencki mod do Minecraft Java 26.3 (Forge 66+). Kod własny, inspirowany pomys�
 - **Filmowe interakcje**: kamera podjeżdża do bloku, a ty używasz go rękami swojej postaci, bez szarego menu
   - crafting, stół do zaklinania (kręgi run, promień i iskry), kowadło (młot 3D, który unosi się obok i sam wraca na miejsce), przecinarka i piecyki
   - przycisk „Zwykłe menu" przywraca okno z gry, na przykład dla księgi receptur
-  - własne dźwięki pieca i zaklinania (można je wyłączyć na stronie „Filmowe interakcje")
+  - nowe dźwięki pieca i zaklinania (można je wyłączyć na stronie „Filmowe interakcje")
 - **Plecak**: ekwipunek i skrzynie jako plecak 3D przed graczem (w trybie kreatywnym zostaje zwykły ekwipunek)
 - **Tryb zdjęć**: izometryczny widok świata z zapisem zrzutu
 - **Smugi**: za elytrą, strzałami, kulkami XP i allayami
@@ -22,6 +22,6 @@ Działa też na serwerach bez moda, bo wysyła te same kliknięcia co zwykłe me
 
 Klawisze: `B` ustawienia, `H` tryb zdjęć. Ustawienia: `config/bettergraphics.json`.
 
-Obrazki plecaka i run rysuje `python3 tools/textures.py`, a dźwięki tworzy `python3 tools/sounds.py`.
+Obrazki plecaka i run rysuje `python3 tools/textures.py`, a dźwięki pieca tworzy `python3 tools/sounds.py`. Dźwięki zaklinania pochodzą z OpenGameArt.org (CC0, autorzy w `assets/bettergraphics/sounds/CREDITS.txt`).
 
 Budowanie (JDK 25): `./gradlew build`, wynik w `build/libs`.

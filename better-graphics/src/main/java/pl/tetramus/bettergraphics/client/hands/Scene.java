@@ -96,6 +96,9 @@ abstract class Scene {
     /** Tool swing from 0 to 1, or a negative number without one. */
     double strike() { return -1; }
 
+    /** The tool during a blow from 0 to 1, in the same form as tool; sign is -1 for a left hand. */
+    Vec3[] blow(double t, double sign) { throw new UnsupportedOperationException(); }
+
     /** Where the tool floats while it is not in the hand: grip, direction of the handle and of the blow; null without a tool. */
     Vec3 @Nullable [] tool(double time) { return null; }
 

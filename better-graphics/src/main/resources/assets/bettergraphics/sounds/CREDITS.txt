@@ -1,0 +1,8 @@
+Sounds from OpenGameArt.org, all released as CC0 (public domain), shortened and made mono:
+
+enchant_done.ogg   "Fantasy Magic Spell" by Almitory                          https://opengameart.org/content/fantasy-magic-spell
+enchant_place.ogg  "Magic Words + Healing Sound Effect" by Spring Spring      https://opengameart.org/content/magic-words-healing-sound-effect
+enchant_lapis.ogg  "Bell dings/chimes" by PWL                                 https://opengameart.org/content/bell-dingschimes
+enchant_hover.ogg  "Magic Spell SFX" by JaggedStone                           https://opengameart.org/content/magic-spell-sfx
+
+The furnace sounds are made by tools/sounds.py.

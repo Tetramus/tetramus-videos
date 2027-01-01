@@ -10,6 +10,9 @@ final class Hammer {
     /** Left and right edge of each material in the texture, in pixels of 112. */
     private static final int[] STEEL = {0, 32}, FACE = {32, 48}, GOLD = {48, 64}, WOOD = {64, 80}, LEATHER = {80, 96}, GEM = {96, 112};
 
+    /** Height of the head on the handle and the distance of its face from the handle, before scaling. */
+    static final double HEAD = 0.345, FACE_FORTH = 0.17;
+
     private final Brush brush;
     private final Vec3 fist, along, strike, side;
     private final double scale;

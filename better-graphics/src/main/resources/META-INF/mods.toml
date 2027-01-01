@@ -4,7 +4,7 @@ license="All Rights Reserved"
 clientSideOnly=true
 [[mods]]
 modId="bettergraphics"
-version="1.5.0"
+version="1.5.1"
 displayName="Better Graphics"
 authors="Tetramus"
 displayTest="IGNORE_ALL_VERSION"

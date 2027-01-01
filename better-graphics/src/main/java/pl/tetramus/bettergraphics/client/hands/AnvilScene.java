@@ -19,10 +19,13 @@ import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
+import pl.tetramus.bettergraphics.core.Maths;
 
 /** Items lie on the anvil, the new name is typed above them and a hammer blow finishes the work. */
 final class AnvilScene extends Scene {
-    private static final double BLOW = 0.95, HIT = 0.6;
+    private static final double BLOW = 1.1, HIT = 0.56;
+    /** Place between the two items where the hammer lands. */
+    private static final double LAND_X = -0.14, LAND_Z = 0.02;
     private EditBox name;
     private ItemStack named = ItemStack.EMPTY;
     private double struck = -10;
@@ -116,7 +119,7 @@ final class AnvilScene extends Scene {
         pending = false;
         var random = mc.player.getRandom();
         for (int i = 0; i < 14; i++) {
-            Vec3 at = at(-0.1 + random.nextDouble() * 0.2, 1.05, 0);
+            Vec3 at = at(LAND_X - 0.1 + random.nextDouble() * 0.2, 1.02, LAND_Z - 0.1 + random.nextDouble() * 0.2);
             mc.level.addParticle(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, random.nextGaussian() * 0.12, 0.1 + random.nextDouble() * 0.12, random.nextGaussian() * 0.12);
         }
         // The slot is clicked in the next tick, outside of drawing.
@@ -138,6 +141,17 @@ final class AnvilScene extends Scene {
         Vec3 along = Brush.UP.add(right.scale(0.2)).normalize(), strike = right.scale(Math.cos(a)).add(front.scale(Math.sin(a)));
         strike = strike.subtract(along.scale(strike.dot(along))).normalize();
         return new Vec3[] {at(0.66, 1.16 + 0.02 * Math.sin(time * 1.6), -0.12), along, strike};
+    }
+
+    /** Up, down at HIT with the whole face of the head flat on the anvil, a short rest there and a small bounce. */
+    @Override
+    Vec3[] blow(double t, double sign) {
+        double lift = t < 0.36 ? Maths.smoothstep(t / 0.36) : t < HIT ? 1 - Math.pow((t - 0.36) / (HIT - 0.36), 2) : t < 0.68 ? 0 : 0.3 * Maths.smoothstep((t - 0.68) / 0.32);
+        double a = Math.toRadians(82 * lift);
+        Vec3 flat = right.scale(-sign * 0.84).add(front.scale(-0.54)).normalize();
+        Vec3 along = flat.scale(Math.cos(a)).add(0, Math.sin(a), 0), strike = flat.scale(Math.sin(a)).add(0, -Math.cos(a), 0);
+        Vec3 fist = at(LAND_X, 1.002 + Hammer.FACE_FORTH * HandScreen.HAMMER + 0.1 * lift, LAND_Z).subtract(flat.scale(Hammer.HEAD * HandScreen.HAMMER));
+        return new Vec3[] {fist, along, strike};
     }
 
     @Override
