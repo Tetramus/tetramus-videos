@@ -14,6 +14,7 @@ import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 import pl.tetramus.bettergraphics.BetterGraphics;
 import pl.tetramus.bettergraphics.client.EnchantEffects;
@@ -83,7 +84,10 @@ final class Brush {
     void icon(ItemStack stack, Vec3 at, Vec3 right, Vec3 up, double size) {
         if (stack.isEmpty()) return;
         PoseStack pose = place(at, right, up, size);
-        pose.scale(1, 1, 0.3f);
+        // Nearly flat, but lit as if it were not.
+        Matrix3f normals = new Matrix3f(pose.last().normal());
+        pose.scale(1, 1, 0.08f);
+        pose.last().normal().set(normals);
         model(stack, ItemDisplayContext.GUI).submit(pose, out, light, OverlayTexture.NO_OVERLAY, 0);
     }
 

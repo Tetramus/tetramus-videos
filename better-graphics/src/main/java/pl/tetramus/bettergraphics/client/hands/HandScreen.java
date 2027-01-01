@@ -19,7 +19,6 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 import pl.tetramus.bettergraphics.client.CinematicController;
@@ -157,11 +156,10 @@ public final class HandScreen<T extends AbstractContainerMenu> extends AbstractC
         hand = fist;
         Arms.draw(b, lefty, fist, shoulder);
         double a = Math.toRadians(sign * (75 - lift * 85));
-        // The mace points to the upper right of its picture.
-        double tilt = a + Math.PI / 4;
-        Vec3 r = b.camRight.scale(Math.cos(tilt)).add(b.camUp.scale(Math.sin(tilt))), u = b.camUp.scale(Math.cos(tilt)).subtract(b.camRight.scale(Math.sin(tilt)));
-        Vec3 along = r.add(u).normalize();
-        b.item(new ItemStack(Items.MACE), fist.add(along.scale(0.2)), r, u, 0.55);
+        Vec3 along = b.camUp.scale(Math.cos(a)).subtract(b.camRight.scale(Math.sin(a)));
+        // A slight turn shows more than one side of the head.
+        Vec3 hit = b.camRight.scale(-sign * Math.cos(a)).subtract(b.camUp.scale(sign * Math.sin(a)));
+        Hammer.draw(b, fist, along, hit.scale(0.94).add(b.camBack.scale(0.34)).normalize());
     }
 
     // --- State the drawing asks for

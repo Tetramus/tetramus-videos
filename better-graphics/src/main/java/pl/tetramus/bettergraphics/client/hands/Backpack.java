@@ -168,9 +168,10 @@ final class Backpack {
             if (hovered || screen.spreading(c.slot)) b.glow(EnchantEffects.WHITE, at(c.x + 8, c.y + 8, 0.3), right, down, 8 * pixel, 8 * pixel, 0x60FFE2B8);
             if (stack.isEmpty()) continue;
             double pop = screen.fresh(c.slot);
-            double size = (hovered ? 18.5 : 16) * (1 + 0.35 * pop);
-            b.icon(stack, at(c.x + 8, c.y + 8 - pop * 4, hovered ? 6 : 3), right, down.scale(-1), size * pixel);
-            decorate(b, stack, c.x, c.y, hovered ? 13 : 9);
+            // Everything stays close to the cloth, or it would slide out of its pocket when seen at an angle.
+            double size = (hovered ? 14.8 : 13.8) * (1 - 0.4 * pop);
+            b.icon(stack, at(c.x + 8, c.y + 8, 1.2), right, down.scale(-1), size * pixel);
+            decorate(b, stack, c.x, c.y, 2.2);
         }
     }
 
@@ -181,7 +182,7 @@ final class Backpack {
         }
         if (stack.getCount() == 1) return;
         String count = Integer.toString(stack.getCount());
-        int w = Minecraft.getInstance().font.width(count);
-        b.text(Component.literal(count).getVisualOrderText(), at(x + 17 - w, y + 9, z), right, down.scale(-1), pixel, -1, true);
+        double size = 0.85, w = Minecraft.getInstance().font.width(count) * size;
+        b.text(Component.literal(count).getVisualOrderText(), at(x + 16 - w, y + 9.3, z), right, down.scale(-1), size * pixel, -1, true);
     }
 }

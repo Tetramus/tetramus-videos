@@ -238,3 +238,32 @@ for i in range(16):  # small angular signs between the rings
 r.ellipse((44, 44, 83, 83), fill=(0, 0, 0, 0)); r.ellipse((44, 44, 83, 83), outline=(255, 255, 255, 255), width=2)
 rune.save(OUT + "fx/rune.png")
 disc = Image.new("RGBA", (64, 64)); ImageDraw.Draw(disc).ellipse((0, 0, 63, 63), fill=(255, 255, 255, 255)); disc.save(OUT + "fx/disc.png")
+
+# --- Materials of the smith's hammer in one strip: steel side (32 px), steel face, gold, wood, leather, rune gem (16 px each)
+ham = np.zeros((16, 112, 3))
+def tile(x, w, base, grain, edge=True):
+    t = np.ones((16, w, 3)) * rgb(base)
+    t *= (1 + np.round(rng.uniform(-1, 1, (16, w)) * 2) / 2 * grain)[..., None] * np.linspace(1.08, 0.9, 16)[:, None, None]
+    if edge:
+        t[0] *= 1.25; t[:, 0] *= 1.15; t[-1] *= 0.7; t[:, -1] *= 0.78
+    ham[:, x:x + w] = t
+    return ham[:, x:x + w]
+t = tile(0, 32, 0x8E98AE, 0.05)
+for x, y, n in ((5, 4, 4), (20, 10, 5), (13, 6, 3), (25, 3, 3)):  # scratches
+    for i in range(n): t[y + i // 2, x + i] *= 1.25; t[y + 1 + i // 2, x + i] *= 0.8
+t = tile(32, 16, 0xB4BDCF, 0.04); t[3:13, 3:13] *= 1.1; t[3, 3:13] *= 0.8; t[3:13, 3] *= 0.8; t[12, 3:13] *= 1.1
+t = tile(48, 16, 0xE8AE3C, 0.05); t[3:5] *= 1.15
+t = tile(64, 16, 0x7A4A2A, 0.03)
+for x in (3, 7, 8, 12): t[:, x] *= 0.82
+t = tile(80, 16, 0x8E3128, 0.04)
+for y in range(16):
+    for x in range(16):
+        if (x + y) % 5 == 0: t[y, x] *= 0.6
+        if (x + y) % 5 == 1: t[y, x] *= 1.15
+t = tile(96, 16, 0x8A4DF0, 0.05)
+for y in range(16):
+    for x in range(16):
+        d = abs(x - 7.5) + abs(y - 7.5)
+        if 4 <= d < 5.5: t[y, x] = rgb(0xF2D6FF)
+        elif d < 2: t[y, x] = rgb(0xFFFFFF)
+Image.fromarray(np.clip(ham, 0, 255).astype("uint8")).convert("RGBA").save(OUT + "fx/hammer.png")
