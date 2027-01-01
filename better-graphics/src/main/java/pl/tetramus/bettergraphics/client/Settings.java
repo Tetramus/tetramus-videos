@@ -27,6 +27,12 @@ public final class Settings {
     public boolean trailElytra = true, trailArrows = true, trailXp = true, trailAllays = true;
     public double blastDebris = 1;
     public boolean blastShake = true;
+    public boolean clouds = true, cloudSoft = true;
+    public int cloudLayers = 3;
+    /** In blocks: height of a cloud and distance between layers. */
+    public double cloudThickness = 7, cloudSpacing = 28;
+    public boolean coloredLight = true, rays = true;
+    public double lightStrength = 1, rayStrength = 1;
     public Map<String, Atmosphere> biomes = defaults();
 
     public static Settings get() {
@@ -49,6 +55,11 @@ public final class Settings {
                     s.trailLength = clamp(s.trailLength, 0.4, 2);
                     s.trailWidth = clamp(s.trailWidth, 0.4, 3);
                     s.blastDebris = clamp(s.blastDebris, 0, 2);
+                    s.cloudLayers = (int) clamp(s.cloudLayers, 1, Clouds.MAX_LAYERS);
+                    s.cloudThickness = clamp(s.cloudThickness, 4, 14);
+                    s.cloudSpacing = clamp(s.cloudSpacing, 12, 64);
+                    s.lightStrength = clamp(s.lightStrength, 0.2, 1.5);
+                    s.rayStrength = clamp(s.rayStrength, 0.2, 2);
                     if (s.enchantStyle == null) s.enchantStyle = EnchantStyle.CHERRY;
                     return s;
                 }

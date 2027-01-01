@@ -4,6 +4,9 @@ Kliencki mod do Minecraft Java 26.3 (Forge 66+). Kod własny, inspirowany pomys�
 
 - **Płynny sen**: niebo przewija się do rana zamiast przeskakiwać
 - **Atmosfera biomów**: własna mgła, niebo, chmury i gwiazdy dla każdego biomu, z edytorem na żywo
+- **Warstwy chmur**: do 4 pięter chmur z miękkimi brzegami, każde płynie własnym tempem
+- **Kolorowe światło**: barwa bloków, trzymanych przedmiotów i świecących mobów; światło bloków nie przechodzi przez ściany, a witraże je barwią
+- **Promienie słońca**: smugi światła zasłaniane przez drzewa i góry, w nocy delikatne od księżyca
 - **Filmowe interakcje**: kamera podjeżdża do bloku, a ty używasz go rękami swojej postaci, bez szarego menu
   - crafting, stół do zaklinania (kręgi run, promień i iskry), kowadło (młot), przecinarka i piecyki
   - przycisk „Zwykłe menu" przywraca okno z gry, na przykład dla księgi receptur

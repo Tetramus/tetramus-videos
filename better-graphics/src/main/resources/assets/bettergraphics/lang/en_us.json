@@ -63,5 +63,16 @@
   "bettergraphics.hands.anvil.input": "Item to repair or rename",
   "bettergraphics.hands.anvil.extra": "Material, second item or book",
   "bettergraphics.hands.enchant.input": "Item to enchant",
-  "bettergraphics.hands.enchant.lapis": "Lapis lazuli"
+  "bettergraphics.hands.enchant.lapis": "Lapis lazuli",
+  "bettergraphics.cloudscape": "Cloud layers",
+  "bettergraphics.cloudscape.about": "Several storeys of soft clouds, each drifting at its own pace.",
+  "bettergraphics.light": "Coloured light",
+  "bettergraphics.light.about": "Every source glows in its own colour; stained glass tints light.",
+  "bettergraphics.rays": "Sun rays",
+  "bettergraphics.rays.about": "Shafts of light between trees and behind mountains, faint ones from the moon at night.",
+  "bettergraphics.strength": "Strength",
+  "bettergraphics.cloudLayers": "Number of layers",
+  "bettergraphics.cloudThickness": "Thickness",
+  "bettergraphics.cloudSpacing": "Spacing",
+  "bettergraphics.cloudSoft": "Soft edges"
 }

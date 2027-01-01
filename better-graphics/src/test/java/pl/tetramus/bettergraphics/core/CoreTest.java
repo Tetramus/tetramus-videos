@@ -60,6 +60,14 @@ public final class CoreTest {
         near(0.4, piece.scale());
         for (int i = 0; i < 20; i++) piece.advance(0.016, (x, y, z) -> y < 0);
         near(0, piece.scale());
+
+        var grid = new LightGrid(24, 3, 3);
+        for (int y = 0; y < 3; y++) for (int z = 0; z < 3; z++) { grid.solid(12, y, z); grid.glass(4, y, z, 0xFF0000); }
+        grid.source(7, 1, 1, 15, 0xFFFF00);
+        grid.spread();
+        near(15, grid.level(0, 7, 1, 1)); near(12, grid.level(0, 9, 2, 1)); near(0, grid.level(2, 9, 1, 1));
+        near(0, grid.level(0, 13, 1, 1));
+        near(11, grid.level(0, 3, 1, 1)); near(0, grid.level(1, 3, 1, 1));
         System.out.println("core OK");
     }
 }

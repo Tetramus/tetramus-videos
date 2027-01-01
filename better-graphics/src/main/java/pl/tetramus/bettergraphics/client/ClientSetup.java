@@ -19,6 +19,7 @@ import net.minecraftforge.client.gui.overlay.ForgeLayeredDraw;
 import net.minecraftforge.event.TickEvent;
 import pl.tetramus.bettergraphics.BetterGraphics;
 import pl.tetramus.bettergraphics.client.hands.Hands;
+import pl.tetramus.bettergraphics.client.light.ColoredLight;
 import pl.tetramus.bettergraphics.client.ui.FlatButton;
 
 public final class ClientSetup {
@@ -65,12 +66,14 @@ public final class ClientSetup {
             Contrails.reset();
             EnchantEffects.reset();
             Blasts.reset();
+            ColoredLight.reset();
         });
     }
 
     private static void tick(Minecraft mc) {
         if (mc.player == null || mc.level == null) return;
         Hands.afterTick();
+        if (Settings.get().coloredLight) ColoredLight.tick(mc);
         SleepController.tick(mc.player);
         CinematicController.tick(mc, mc.player);
         while (SETTINGS.consumeClick()) mc.gui.setScreen(new SettingsScreen());

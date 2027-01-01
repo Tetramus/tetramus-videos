@@ -17,7 +17,7 @@ import pl.tetramus.bettergraphics.core.EnchantStyle;
 
 /** Features on the left, details of the chosen one on the right. The world stays visible as a live preview. */
 public final class SettingsScreen extends Screen {
-    private enum Page { ENCHANTS, ATMOSPHERE, CONTRAILS, BLASTS, CINEMATIC, SLEEP }
+    private enum Page { ENCHANTS, ATMOSPHERE, CLOUDSCAPE, LIGHT, RAYS, CONTRAILS, BLASTS, CINEMATIC, SLEEP }
 
     private static final int SIDE = 138, PAD = 12;
     private static Page page = Page.ENCHANTS;
@@ -32,16 +32,17 @@ public final class SettingsScreen extends Screen {
     @Override
     protected void init() {
         panelWidth = Math.min(width - 12, 372);
-        panelHeight = Math.min(height - 12, 214);
+        panelHeight = Math.min(height - 8, 232);
         // Leave room for the held item where the window is wide enough.
         left = width - panelWidth > 150 ? 14 : (width - panelWidth) / 2;
         top = (height - panelHeight) / 2;
         Settings s = Settings.get();
-        int y = top + 38;
+        // Leaves the button below the list free.
+        int row = Math.min(24, (panelHeight - 34 - 30) / Page.values().length), y = top + 34;
         for (Page p : Page.values()) {
-            addRenderableWidget(new NavButton(left + 6, y, SIDE - 12 - Switch.KNOB_WIDTH - 5, p));
-            addRenderableWidget(new Switch(left + SIDE - 6 - Switch.KNOB_WIDTH, y, Switch.KNOB_WIDTH, 22, Component.empty(), enabled(s, p), () -> flip(s, p)));
-            y += 24;
+            addRenderableWidget(new NavButton(left + 6, y, SIDE - 12 - Switch.KNOB_WIDTH - 5, row - 2, p));
+            addRenderableWidget(new Switch(left + SIDE - 6 - Switch.KNOB_WIDTH, y, Switch.KNOB_WIDTH, row - 2, Component.empty(), enabled(s, p), () -> flip(s, p)));
+            y += row;
         }
         if (minecraft.level != null) {
             addRenderableWidget(new FlatButton(left + 6, top + panelHeight - 26, SIDE - 12, 20, text("picture"), false,
@@ -56,6 +57,9 @@ public final class SettingsScreen extends Screen {
         return switch (p) {
             case ENCHANTS -> () -> s.enchants;
             case ATMOSPHERE -> () -> s.atmosphere;
+            case CLOUDSCAPE -> () -> s.clouds;
+            case LIGHT -> () -> s.coloredLight;
+            case RAYS -> () -> s.rays;
             case CONTRAILS -> () -> s.contrails;
             case BLASTS -> () -> s.blasts;
             case CINEMATIC -> () -> s.cinematic;
@@ -67,6 +71,9 @@ public final class SettingsScreen extends Screen {
         switch (p) {
             case ENCHANTS -> s.enchants = !s.enchants;
             case ATMOSPHERE -> s.atmosphere = !s.atmosphere;
+            case CLOUDSCAPE -> s.clouds = !s.clouds;
+            case LIGHT -> s.coloredLight = !s.coloredLight;
+            case RAYS -> s.rays = !s.rays;
             case CONTRAILS -> s.contrails = !s.contrails;
             case BLASTS -> s.blasts = !s.blasts;
             case CINEMATIC -> s.cinematic = !s.cinematic;
@@ -77,6 +84,8 @@ public final class SettingsScreen extends Screen {
     private static String percent(double v) { return Math.round(v * 100) + "%"; }
 
     private static String seconds(double v) { return String.format(Locale.ROOT, "%.1f s", v); }
+
+    private static String blocks(double v) { return String.valueOf(Math.round(v)); }
 
     private void details(Settings s, int x, int y, int w) {
         int half = (w - 10) / 2, right = x + half + 10;
@@ -95,6 +104,15 @@ public final class SettingsScreen extends Screen {
                     addRenderableWidget(new FlatButton(x, y + 6, w, 22, text("edit"), false, () -> minecraft.gui.setScreen(new AtmosphereScreen())));
                 }
             }
+            case CLOUDSCAPE -> {
+                addRenderableWidget(new FlatSlider(x, y, w, text("cloudLayers"), 1, Clouds.MAX_LAYERS, s.cloudLayers, v -> String.valueOf(Math.round(v)),
+                        v -> s.cloudLayers = (int) Math.round(v)));
+                addRenderableWidget(new FlatSlider(x, y + 28, half, text("cloudThickness"), 4, 14, s.cloudThickness, SettingsScreen::blocks, v -> s.cloudThickness = v));
+                addRenderableWidget(new FlatSlider(right, y + 28, half, text("cloudSpacing"), 12, 64, s.cloudSpacing, SettingsScreen::blocks, v -> s.cloudSpacing = v));
+                addRenderableWidget(new Switch(x, y + 60, w, 14, text("cloudSoft"), () -> s.cloudSoft, () -> s.cloudSoft = !s.cloudSoft));
+            }
+            case LIGHT -> addRenderableWidget(new FlatSlider(x, y, w, text("strength"), 0.2, 1.5, s.lightStrength, SettingsScreen::percent, v -> s.lightStrength = v));
+            case RAYS -> addRenderableWidget(new FlatSlider(x, y, w, text("strength"), 0.2, 2, s.rayStrength, SettingsScreen::percent, v -> s.rayStrength = v));
             case CONTRAILS -> {
                 addRenderableWidget(new FlatSlider(x, y, half, text("length"), 0.4, 2, s.trailLength, SettingsScreen::percent, v -> s.trailLength = v));
                 addRenderableWidget(new FlatSlider(right, y, half, text("width"), 0.4, 3, s.trailWidth, SettingsScreen::percent, v -> s.trailWidth = v));
@@ -139,8 +157,8 @@ public final class SettingsScreen extends Screen {
     private final class NavButton extends FlatButton {
         private final Page target;
 
-        NavButton(int x, int y, int w, Page target) {
-            super(x, y, w, 22, text(name(target)), false, () -> page == target, () -> {
+        NavButton(int x, int y, int w, int h, Page target) {
+            super(x, y, w, h, text(name(target)), false, () -> page == target, () -> {
                 page = target;
                 rebuildWidgets();
             });
@@ -152,7 +170,7 @@ public final class SettingsScreen extends Screen {
             if (selected() || isHoveredOrFocused()) Theme.box(g, getX(), getY(), width, height, selected() ? Theme.CARD : 0x60362A52);
             if (selected()) g.fillGradient(getX(), getY() + 3, getX() + 2, getY() + height - 3, Theme.PINK, Theme.VIOLET);
             boolean on = enabled(Settings.get(), target).getAsBoolean();
-            Theme.label(g, font, getMessage(), getX() + 7, getY() + 7, width - 8, on ? Theme.TEXT : 0xFF7D7198);
+            Theme.label(g, font, getMessage(), getX() + 7, getY() + (height - 8) / 2, width - 8, on ? Theme.TEXT : 0xFF7D7198);
         }
     }
 

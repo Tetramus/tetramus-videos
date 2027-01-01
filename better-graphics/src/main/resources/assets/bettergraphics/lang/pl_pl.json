@@ -63,5 +63,16 @@
   "bettergraphics.hands.anvil.input": "Przedmiot do naprawy lub zmiany nazwy",
   "bettergraphics.hands.anvil.extra": "Materiał, drugi przedmiot albo księga",
   "bettergraphics.hands.enchant.input": "Daj tu przedmiot do zaklęcia",
-  "bettergraphics.hands.enchant.lapis": "Miejsce na lazuryt"
+  "bettergraphics.hands.enchant.lapis": "Miejsce na lazuryt",
+  "bettergraphics.cloudscape": "Warstwy chmur",
+  "bettergraphics.cloudscape.about": "Kilka pięter miękkich chmur. Każde płynie własnym tempem.",
+  "bettergraphics.light": "Kolorowe światło",
+  "bettergraphics.light.about": "Każde źródło świeci swoim kolorem, a witraż barwi światło.",
+  "bettergraphics.rays": "Promienie słońca",
+  "bettergraphics.rays.about": "Smugi światła między drzewami i zza gór. W nocy delikatne od księżyca.",
+  "bettergraphics.strength": "Siła",
+  "bettergraphics.cloudLayers": "Liczba warstw",
+  "bettergraphics.cloudThickness": "Grubość chmur",
+  "bettergraphics.cloudSpacing": "Odstęp warstw",
+  "bettergraphics.cloudSoft": "Miękkie brzegi"
 }
