@@ -2,8 +2,10 @@ package pl.tetramus.farmscanner;
 
 import java.util.List;
 import java.util.Map;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
 /** Mapa przeskanowanego terenu z listą farm. */
@@ -54,7 +56,7 @@ public final class MapScreen extends Screen {
     }
 
     @Override
-    public void render(GuiGraphics g, int mouseX, int mouseY, float partial) {
+    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partial) {
         g.fill(0, 0, width, height, 0xFF14100F);
         refreshSelected();
         ScanData data = scanner.data();
@@ -79,18 +81,18 @@ public final class MapScreen extends Screen {
         g.fill(0, 0, mapWidth(), 14, 0xC0000000);
         int bx = (int) Math.round(centerX + (mouseX - mapWidth() / 2.0) / scale);
         int bz = (int) Math.round(centerZ + (mouseY - height / 2.0) / scale);
-        g.drawString(font, "X " + bx + "  Z " + bz + "   Przeskanowano: "
+        g.text(font, "X " + bx + "  Z " + bz + "   Przeskanowano: "
                 + (data == null ? 0 : data.coverage.count()) + " chunków", 4, 3, 0xFFFFFFFF);
         g.disableScissor();
         drawList(g, mouseX, mouseY);
     }
 
-    private void rect(GuiGraphics g, int x, int z, int size, int color) {
+    private void rect(GuiGraphicsExtractor g, int x, int z, int size, int color) {
         int x1 = sx(x), y1 = sy(z), x2 = Math.max(x1 + 1, sx(x + size)), y2 = Math.max(y1 + 1, sy(z + size));
         if (x2 > 0 && y2 > 0 && x1 < mapWidth() && y1 < height) g.fill(x1, y1, x2, y2, color);
     }
 
-    private void drawCoverage(GuiGraphics g, Coverage coverage) {
+    private void drawCoverage(GuiGraphicsExtractor g, Coverage coverage) {
         int region = Coverage.REGION * 16;
         for (Map.Entry<Long, long[]> e : coverage.regions().entrySet()) {
             int rx = (int) (e.getKey() >> 32), rz = e.getKey().intValue();
@@ -117,7 +119,7 @@ public final class MapScreen extends Screen {
         }
     }
 
-    private void drawRoute(GuiGraphics g) {
+    private void drawRoute(GuiGraphicsExtractor g) {
         for (int i = scanner.routeIndex; i < scanner.route.size(); i++) {
             Route.Point p = scanner.route.get(i);
             if (i > scanner.routeIndex) {
@@ -132,11 +134,11 @@ public final class MapScreen extends Screen {
         }
     }
 
-    private void drawList(GuiGraphics g, int mouseX, int mouseY) {
+    private void drawList(GuiGraphicsExtractor g, int mouseX, int mouseY) {
         int left = mapWidth();
         g.fill(left, 0, width, height, 0xFF1E1A19);
         List<Farm> farms = scanner.farms;
-        g.drawString(font, "Farmy: " + farms.size(), left + 6, 6, 0xFFFFFFFF);
+        g.text(font, "Farmy: " + farms.size(), left + 6, 6, 0xFFFFFFFF);
         g.enableScissor(left, TOP, width, height - 40);
         for (int i = scroll; i < farms.size(); i++) {
             int y = TOP + (i - scroll) * ROW;
@@ -145,25 +147,26 @@ public final class MapScreen extends Screen {
             boolean hover = mouseX >= left && mouseY >= y && mouseY < y + ROW;
             if (f.equals(selected) || hover) g.fill(left, y, width, y + ROW - 1, 0xFF3A3230);
             g.fill(left + 4, y + 3, left + 7, y + ROW - 5, Text.color(f.type()));
-            g.drawString(font, Text.name(f.type()) + (f.active() ? " §a●" : ""), left + 11, y + 2, 0xFFFFFFFF);
-            g.drawString(font, f.x() + " " + f.y() + " " + f.z(), left + 11, y + 12, 0xFFAAAAAA);
+            g.text(font, Text.name(f.type()) + (f.active() ? " §a●" : ""), left + 11, y + 2, 0xFFFFFFFF);
+            g.text(font, f.x() + " " + f.y() + " " + f.z(), left + 11, y + 12, 0xFFAAAAAA);
             String score = String.valueOf(f.score());
-            g.drawString(font, score, width - 6 - font.width(score), y + 2, 0xFFFFD36A);
+            g.text(font, score, width - 6 - font.width(score), y + 2, 0xFFFFD36A);
         }
         g.disableScissor();
-        if (farms.isEmpty()) g.drawString(font, "Nic jeszcze nie znaleziono", left + 6, TOP + 4, 0xFFAAAAAA);
+        if (farms.isEmpty()) g.text(font, "Nic jeszcze nie znaleziono", left + 6, TOP + 4, 0xFFAAAAAA);
         int y = height - 36;
         if (selected != null) {
-            g.drawString(font, "Hopery " + selected.hoppers() + "  skrzynie " + selected.containers()
+            g.text(font, "Hopery " + selected.hoppers() + "  skrzynie " + selected.containers()
                     + "  moby " + selected.mobs(), left + 6, y, 0xFFCCCCCC);
-            g.drawString(font, selected.player().isEmpty() ? "Gracza nie widziano" : "Gracz: " + selected.player(),
+            g.text(font, selected.player().isEmpty() ? "Gracza nie widziano" : "Gracz: " + selected.player(),
                     left + 6, y + 11, 0xFFCCCCCC);
         }
-        g.drawString(font, message.isEmpty() ? "PPM: kopiuj kordy" : message, left + 6, y + 23, 0xFF888888);
+        g.text(font, message.isEmpty() ? "PPM: kopiuj kordy" : message, left + 6, y + 23, 0xFF888888);
     }
 
     @Override
-    public boolean mouseClicked(double x, double y, int button) {
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+        double x = event.x(), y = event.y();
         Farm hit = null;
         if (x >= mapWidth()) {
             int i = scroll + (int) ((y - TOP) / ROW);
@@ -177,10 +180,10 @@ public final class MapScreen extends Screen {
                 if (Math.abs(sx(f.x()) - x) <= 5 && Math.abs(sy(f.z()) - y) <= 5) hit = f;
             }
         }
-        if (hit == null) return super.mouseClicked(x, y, button);
+        if (hit == null) return super.mouseClicked(event, doubleClick);
         selected = hit;
         message = "";
-        if (button == 1) {
+        if (event.button() == 1) {
             minecraft.keyboardHandler.setClipboard(hit.x() + " " + hit.y() + " " + hit.z());
             message = "Skopiowano kordy";
         }
@@ -188,8 +191,8 @@ public final class MapScreen extends Screen {
     }
 
     @Override
-    public boolean mouseDragged(double x, double y, int button, double dx, double dy) {
-        if (x >= mapWidth()) return false;
+    public boolean mouseDragged(MouseButtonEvent event, double dx, double dy) {
+        if (event.x() >= mapWidth()) return false;
         centerX -= dx / scale;
         centerZ -= dy / scale;
         return true;
@@ -210,11 +213,11 @@ public final class MapScreen extends Screen {
     }
 
     @Override
-    public boolean keyPressed(int key, int scan, int modifiers) {
-        if (FarmScannerMod.MAP_KEY.matches(key, scan)) {
+    public boolean keyPressed(KeyEvent event) {
+        if (FarmScannerMod.MAP_KEY.matches(event)) {
             onClose();
             return true;
         }
-        return super.keyPressed(key, scan, modifiers);
+        return super.keyPressed(event);
     }
 }

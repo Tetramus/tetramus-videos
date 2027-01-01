@@ -1,6 +1,6 @@
 # Farm Scanner
 
-Kliencki mod do Minecrafta **1.21.4 (Forge 54.1+)**. Podczas lotu po dachu Netheru zaznacza na mapie
+Kliencki mod do Minecrafta **26.3 (Forge 66+)**. Podczas lotu po dachu Netheru zaznacza na mapie
 budowle graczy i ocenia, które z nich są działającymi farmami. Używaj go tylko tam, gdzie pozwala na to administracja.
 
 ## Instalacja
@@ -36,4 +36,4 @@ Zasięg zależy od view distance serwera. Moby i graczy serwer wysyła zwykle z 
 
 ## Budowanie
 
-`./gradlew build`, wynik w `build/libs/`. Potrzebne są JDK 21, 25 i 8; brakujące Gradle pobierze sam.
+`./gradlew build`, wynik w `build/libs/`. Potrzebne jest JDK 25; jeśli go brakuje, Gradle pobierze je sam.

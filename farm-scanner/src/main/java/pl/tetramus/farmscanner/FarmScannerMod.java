@@ -8,73 +8,72 @@ import java.util.List;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraftforge.client.event.AddGuiOverlayLayersEvent;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.client.event.RegisterClientCommandsEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
-import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLEnvironment;
-import org.lwjgl.glfw.GLFW;
 
 @Mod(FarmScannerMod.ID)
 public final class FarmScannerMod {
     public static final String ID = "farmscanner";
 
     public FarmScannerMod(FMLJavaModLoadingContext context) {
-        if (FMLEnvironment.dist.isClient()) Client.init(context);
+        if (FMLEnvironment.dist.isClient()) Client.init();
     }
 
     public static final KeyMapping MAP_KEY = new KeyMapping("key.farmscanner.map",
-            InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_J, "key.categories.farmscanner");
+            InputConstants.Type.KEYBOARD, InputConstants.KEY_J,
+            KeyMapping.Category.register(Identifier.fromNamespaceAndPath(ID, "main")));
 
     /** Osobna klasa, żeby serwer dedykowany nie ładował klas klienta. */
     static final class Client {
         static final Scanner SCANNER = new Scanner();
         static boolean hud = true;
 
-        static void init(FMLJavaModLoadingContext context) {
-            context.getModEventBus().addListener((RegisterKeyMappingsEvent e) -> e.register(MAP_KEY));
-            context.getModEventBus().addListener((AddGuiOverlayLayersEvent e) -> e.getLayeredDraw().add(
-                    ResourceLocation.fromNamespaceAndPath(ID, "hud"), (g, delta) -> drawHud(g)));
-            MinecraftForge.EVENT_BUS.addListener((TickEvent.ClientTickEvent.Post e) -> tick());
-            MinecraftForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> SCANNER.save());
-            MinecraftForge.EVENT_BUS.addListener(Client::commands);
+        static void init() {
+            RegisterKeyMappingsEvent.BUS.addListener(e -> e.register(MAP_KEY));
+            AddGuiOverlayLayersEvent.BUS.addListener(e -> e.getLayeredDraw().add(
+                    Identifier.fromNamespaceAndPath(ID, "hud"), (g, delta) -> drawHud(g)));
+            TickEvent.ClientTickEvent.Post.BUS.addListener(e -> tick());
+            ClientPlayerNetworkEvent.LoggingOut.BUS.addListener(e -> SCANNER.save());
+            RegisterClientCommandsEvent.BUS.addListener(Client::commands);
         }
 
         private static void tick() {
             Minecraft mc = Minecraft.getInstance();
             SCANNER.tick(mc);
             while (MAP_KEY.consumeClick()) {
-                if (mc.player != null) mc.setScreen(new MapScreen(SCANNER, mc.player.getX(), mc.player.getZ()));
+                if (mc.player != null) mc.gui.setScreen(new MapScreen(SCANNER, mc.player.getX(), mc.player.getZ()));
             }
         }
 
-        private static void drawHud(GuiGraphics g) {
+        private static void drawHud(GuiGraphicsExtractor g) {
             Minecraft mc = Minecraft.getInstance();
-            if (!hud || mc.player == null || mc.options.hideGui || !SCANNER.active()) return;
+            if (!hud || mc.player == null || mc.gui.hud.isHidden() || !SCANNER.active()) return;
             Font font = mc.font;
             double x = mc.player.getX(), z = mc.player.getZ();
             int y = 4;
-            g.drawString(font, "Skaner: " + SCANNER.data().coverage.count() + " chunków, farmy: "
+            g.text(font, "Skaner: " + SCANNER.data().coverage.count() + " chunków, farmy: "
                     + SCANNER.farms.size(), 4, y, 0xFFFFFFFF);
             for (Farm f : SCANNER.nearest(x, z).stream().limit(3).toList()) {
                 y += 11;
-                g.drawString(font, Text.arrow(f.x() - x, f.z() - z, mc.player.getYRot()) + " "
+                g.text(font, Text.arrow(f.x() - x, f.z() - z, mc.player.getYRot()) + " "
                         + Text.name(f.type()) + "  " + Text.distance(f.distanceTo(x, z)) + (f.active() ? " §a●" : ""),
                         4, y, Text.color(f.type()));
             }
             if (SCANNER.routeIndex < SCANNER.route.size()) {
                 Route.Point p = SCANNER.route.get(SCANNER.routeIndex);
                 y += 13;
-                g.drawString(font, Text.arrow(p.x() - x, p.z() - z, mc.player.getYRot()) + " Trasa "
+                g.text(font, Text.arrow(p.x() - x, p.z() - z, mc.player.getYRot()) + " Trasa "
                         + (SCANNER.routeIndex + 1) + "/" + SCANNER.route.size() + ": " + p.x() + " " + p.z() + "  "
                         + Text.distance(Math.hypot(p.x() - x, p.z() - z)), 4, y, 0xFF4DA6FF);
             }

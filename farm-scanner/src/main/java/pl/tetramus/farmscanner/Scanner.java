@@ -13,13 +13,15 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.SectionPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.vehicle.AbstractMinecart;
+import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseRailBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.chunk.LevelChunk;
@@ -94,7 +96,7 @@ public final class Scanner {
                 : mc.getSingleplayerServer() != null
                         ? "sp_" + mc.getSingleplayerServer().getWorldData().getLevelName() : "unknown";
         dataDir = FMLPaths.CONFIGDIR.get().resolve("farmscanner").resolve(safe(server))
-                .resolve(safe(level.dimension().location().toString()));
+                .resolve(safe(level.dimension().identifier().toString()));
         try {
             data = ScanData.load(dataDir);
             farms = FarmFinder.find(data.records.values());
@@ -127,7 +129,7 @@ public final class Scanner {
 
     private void scanChunks(LocalPlayer player, int radius) {
         long deadline = System.nanoTime() + TICK_BUDGET_NANOS;
-        int px = player.chunkPosition().x, pz = player.chunkPosition().z;
+        int px = player.chunkPosition().x(), pz = player.chunkPosition().z();
         // Najpierw nowe chunki: przy szybkim locie mogą zaraz zniknąć z zasięgu.
         for (int dx = -radius; dx <= radius; dx++) {
             for (int dz = -radius; dz <= radius; dz++) {
@@ -152,7 +154,7 @@ public final class Scanner {
 
     private void scanChunk(LevelChunk chunk, LocalPlayer player) {
         boolean roof = onRoofMode();
-        ChunkRecord found = new ChunkRecord(chunk.getPos().x, chunk.getPos().z);
+        ChunkRecord found = new ChunkRecord(chunk.getPos().x(), chunk.getPos().z());
         found.minY = Integer.MAX_VALUE;
         found.maxY = Integer.MIN_VALUE;
         int hash = 1;
@@ -199,7 +201,7 @@ public final class Scanner {
         r.lastSeen = System.currentTimeMillis();
         Integer before = machineHashes.put(key, hash);
         // Zmiany obok gracza pomijamy, bo mógł je spowodować sam, np. klikając dźwignię.
-        boolean mine = Math.abs(player.chunkPosition().x - r.x) <= 1 && Math.abs(player.chunkPosition().z - r.z) <= 1;
+        boolean mine = Math.abs(player.chunkPosition().x() - r.x) <= 1 && Math.abs(player.chunkPosition().z() - r.z) <= 1;
         if (before != null && before != hash && !mine) markActive(r);
     }
 
@@ -246,7 +248,7 @@ public final class Scanner {
     }
 
     private static boolean isContainer(BlockState s) {
-        return s.is(Blocks.CHEST) || s.is(Blocks.TRAPPED_CHEST) || s.is(Blocks.BARREL)
+        return s.getBlock() instanceof ChestBlock || s.is(Blocks.BARREL)
                 || s.is(net.minecraft.tags.BlockTags.SHULKER_BOXES);
     }
 
@@ -271,18 +273,18 @@ public final class Scanner {
             boolean player = e instanceof Player;
             boolean cart = e instanceof AbstractMinecart;
             if (!player && !cart && !(e instanceof Mob)) continue;
-            int cx = e.chunkPosition().x, cz = e.chunkPosition().z;
+            int cx = e.chunkPosition().x(), cz = e.chunkPosition().z();
             ChunkRecord s = seen.computeIfAbsent(FarmFinder.key(cx, cz), k -> new ChunkRecord(cx, cz));
             EntityType<?> t = e.getType();
             if (player) s.player = e.getName().getString();
             else if (cart) {
                 s.minecarts++;
                 if (Math.hypot(e.getX() - e.xOld, e.getZ() - e.zOld) > 0.02) s.activity = 1;
-            } else if (t == EntityType.MAGMA_CUBE) s.magmaCubes++;
-            else if (t == EntityType.FROG) s.frogs++;
-            else if (t == EntityType.HOGLIN) s.hoglins++;
-            else if (t == EntityType.ZOMBIFIED_PIGLIN || t == EntityType.PIGLIN) s.piglins++;
-            else if (t == EntityType.GHAST) s.ghasts++;
+            } else if (t == EntityTypes.MAGMA_CUBE) s.magmaCubes++;
+            else if (t == EntityTypes.FROG) s.frogs++;
+            else if (t == EntityTypes.HOGLIN) s.hoglins++;
+            else if (t == EntityTypes.ZOMBIFIED_PIGLIN || t == EntityTypes.PIGLIN) s.piglins++;
+            else if (t == EntityTypes.GHAST) s.ghasts++;
             else s.otherMobs++;
         }
         for (ChunkRecord s : seen.values()) {
