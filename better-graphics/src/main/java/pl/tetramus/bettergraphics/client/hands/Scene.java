@@ -10,12 +10,17 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
+import pl.tetramus.bettergraphics.BetterGraphics;
+import pl.tetramus.bettergraphics.client.Settings;
 import pl.tetramus.bettergraphics.core.CameraPose;
 
 /** A block that is used by hand. Its own axes: x to the viewer's right, y up from the block's floor, z towards the viewer; (0, 0, 0) is the middle of the floor. */
@@ -91,6 +96,9 @@ abstract class Scene {
     /** Tool swing from 0 to 1, or a negative number without one. */
     double strike() { return -1; }
 
+    /** Where the tool floats while it is not in the hand: grip, direction of the handle and of the blow; null without a tool. */
+    Vec3 @Nullable [] tool(double time) { return null; }
+
     boolean key(KeyEvent event) { return false; }
 
     boolean type(CharacterEvent event) { return false; }
@@ -100,6 +108,14 @@ abstract class Scene {
         List<Component> lines = new ArrayList<>();
         if (spot.hint() != null) lines.add(text(spot.hint()));
         return lines;
+    }
+
+    /** Plays one of the mod's own sounds at the block. */
+    protected void sound(String name, double volume, double pitch) {
+        if (!Settings.get().sounds) return;
+        Vec3 at = Vec3.atCenterOf(pos);
+        mc.level.playLocalSound(at.x, at.y, at.z, SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(BetterGraphics.ID, name)),
+                SoundSource.BLOCKS, (float) volume, (float) pitch, false);
     }
 
     static Component text(String key, Object... args) { return Component.translatable("bettergraphics.hands." + key, args); }

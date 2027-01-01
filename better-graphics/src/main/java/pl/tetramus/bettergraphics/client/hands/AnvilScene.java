@@ -22,7 +22,7 @@ import org.jspecify.annotations.Nullable;
 
 /** Items lie on the anvil, the new name is typed above them and a hammer blow finishes the work. */
 final class AnvilScene extends Scene {
-    private static final double BLOW = 0.55, HIT = 0.6;
+    private static final double BLOW = 0.95, HIT = 0.6;
     private EditBox name;
     private ItemStack named = ItemStack.EMPTY;
     private double struck = -10;
@@ -129,6 +129,15 @@ final class AnvilScene extends Scene {
     double strike() {
         double t = (now() - struck) / BLOW;
         return t >= 0 && t < 1 ? t : -1;
+    }
+
+    /** The hammer hangs in the air beside the anvil and turns slowly. */
+    @Override
+    Vec3[] tool(double time) {
+        double a = time * 0.9;
+        Vec3 along = Brush.UP.add(right.scale(0.2)).normalize(), strike = right.scale(Math.cos(a)).add(front.scale(Math.sin(a)));
+        strike = strike.subtract(along.scale(strike.dot(along))).normalize();
+        return new Vec3[] {at(0.66, 1.16 + 0.02 * Math.sin(time * 1.6), -0.12), along, strike};
     }
 
     @Override

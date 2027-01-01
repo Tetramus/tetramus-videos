@@ -38,12 +38,8 @@ public final class Contrails {
                 if (e.distanceToSqr(camera) > 128 * 128 || e.isInvisible()) continue;
                 Vec3 pos = e.getPosition(partial);
                 if (s.trailElytra && e instanceof Player p && p.isFallFlying()) {
-                    Vec3 look = p.getViewVector(partial);
-                    double yaw = Math.toRadians(p.getViewYRot(partial));
-                    Vec3 right = new Vec3(-Math.cos(yaw), 0, -Math.sin(yaw));
-                    Vec3 body = pos.add(0, p.getBbHeight() / 2, 0).subtract(look.scale(0.3));
-                    add(e, 0, body.add(right.scale(0.95)), 0xFFFFFF, 0.05, 2.5, 0.35);
-                    add(e, 1, body.subtract(right.scale(0.95)), 0xFFFFFF, 0.05, 2.5, 0.35);
+                    add(e, 0, WingTips.at(p, pos, partial, true), 0xFFFFFF, 0.035, 2.5, 0.35);
+                    add(e, 1, WingTips.at(p, pos, partial, false), 0xFFFFFF, 0.035, 2.5, 0.35);
                 } else if (s.trailXp && (e instanceof ExperienceOrb || e instanceof ThrownExperienceBottle)) {
                     add(e, 0, pos.add(0, 0.2, 0), 0xA6F02A, 0.05, 0.6, 0.08);
                 } else if (s.trailArrows && e instanceof AbstractArrow && e.getDeltaMovement().lengthSqr() > 0.01) {

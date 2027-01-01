@@ -1,0 +1,56 @@
+{
+  "furnace_put": {
+    "subtitle": "bettergraphics.subtitle.furnace_put",
+    "sounds": [
+      "bettergraphics:furnace_put"
+    ]
+  },
+  "furnace_fuel": {
+    "subtitle": "bettergraphics.subtitle.furnace_fuel",
+    "sounds": [
+      "bettergraphics:furnace_fuel"
+    ]
+  },
+  "furnace_ignite": {
+    "subtitle": "bettergraphics.subtitle.furnace_ignite",
+    "sounds": [
+      "bettergraphics:furnace_ignite"
+    ]
+  },
+  "furnace_fire": {
+    "subtitle": "bettergraphics.subtitle.furnace_fire",
+    "sounds": [
+      "bettergraphics:furnace_fire"
+    ]
+  },
+  "furnace_done": {
+    "subtitle": "bettergraphics.subtitle.furnace_done",
+    "sounds": [
+      "bettergraphics:furnace_done"
+    ]
+  },
+  "enchant_place": {
+    "subtitle": "bettergraphics.subtitle.enchant_place",
+    "sounds": [
+      "bettergraphics:enchant_place"
+    ]
+  },
+  "enchant_lapis": {
+    "subtitle": "bettergraphics.subtitle.enchant_lapis",
+    "sounds": [
+      "bettergraphics:enchant_lapis"
+    ]
+  },
+  "enchant_hover": {
+    "subtitle": "bettergraphics.subtitle.enchant_hover",
+    "sounds": [
+      "bettergraphics:enchant_hover"
+    ]
+  },
+  "enchant_done": {
+    "subtitle": "bettergraphics.subtitle.enchant_done",
+    "sounds": [
+      "bettergraphics:enchant_done"
+    ]
+  }
+}

@@ -11,6 +11,11 @@ import pl.tetramus.bettergraphics.client.EnchantEffects;
 
 /** Food goes into the upper opening, fuel into the fire below; the finished item waits at the right. */
 final class FurnaceScene extends Scene {
+    private static final int FIRE_TICKS = 46;
+    private final int[] counts = {-1, -1, -1};
+    private boolean lit;
+    private int fire;
+
     FurnaceScene(BlockPos pos, Direction facing) { super(pos, facing(facing)); }
 
     @Override double[] view() { return new double[] {0, 0.72, 1.62, 0, 0.5, 0.5}; }
@@ -36,6 +41,28 @@ final class FurnaceScene extends Scene {
             b.glow(EnchantEffects.WHITE, at(0, y, 0.508), right, Brush.UP, half + 0.008, 0.02, 0xC0201410);
             b.glow(EnchantEffects.WHITE, at(half * (done - 1), y, 0.512), right, Brush.UP, half * done, 0.012, 0xFFFFC94A);
         }
+    }
+
+    @Override
+    void tick() {
+        boolean first = counts[0] < 0, burning = ((AbstractFurnaceMenu) screen.getMenu()).isLit();
+        if (more(0) && !first) sound("furnace_put", 0.7, 1);
+        if (more(1) && !first) sound("furnace_fuel", 0.8, 1);
+        if (more(2) && !first) sound("furnace_done", 0.6, 1);
+        if (burning && !lit && !first) sound("furnace_ignite", 0.8, 1);
+        // Overlapping pieces make one steady fire.
+        fire = burning ? lit || first ? fire - 1 : 12 : 0;
+        if (burning && fire <= 0) {
+            sound("furnace_fire", 0.6, 0.94 + mc.player.getRandom().nextDouble() * 0.12);
+            fire = FIRE_TICKS;
+        }
+        lit = burning;
+    }
+
+    private boolean more(int i) {
+        int old = counts[i];
+        counts[i] = slot(i).getItem().getCount();
+        return counts[i] > old;
     }
 
     @Override

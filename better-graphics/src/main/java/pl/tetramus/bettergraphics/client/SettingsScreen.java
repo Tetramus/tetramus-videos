@@ -130,6 +130,7 @@ public final class SettingsScreen extends Screen {
                 addRenderableWidget(new Switch(x, y + 32, w, 14, text("burst"), () -> s.burst, () -> s.burst = !s.burst));
                 addRenderableWidget(new Switch(x, y + 54, w, 14, text("hands"), () -> s.hands, () -> s.hands = !s.hands));
                 addRenderableWidget(new Switch(x, y + 76, w, 14, text("backpack"), () -> s.backpack, () -> s.backpack = !s.backpack));
+                addRenderableWidget(new Switch(x, y + 98, w, 14, text("sounds"), () -> s.sounds, () -> s.sounds = !s.sounds));
             }
             case SLEEP -> addRenderableWidget(new FlatSlider(x, y, w, text("sleepSeconds"), 2, 12, s.sleepSeconds, SettingsScreen::seconds, v -> s.sleepSeconds = v));
         }

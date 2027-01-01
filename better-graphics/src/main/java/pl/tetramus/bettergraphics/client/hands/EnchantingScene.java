@@ -28,6 +28,7 @@ final class EnchantingScene extends Scene {
     private static final double[][] CIRCLES = {{-0.5, 1.42}, {0, 1.83}, {0.5, 1.42}};
     private double done = -10;
     private boolean enchanted = true;
+    private int items = -1, lapis = -1, circled = -1;
 
     /** The book turns towards the player, so the camera comes from there too. */
     EnchantingScene(LocalPlayer player, BlockPos pos) { super(pos, towards(player, pos)); }
@@ -65,6 +66,9 @@ final class EnchantingScene extends Scene {
     @Override
     void draw(Brush b, @Nullable Spot hover) {
         double age = b.time - done;
+        int over = hover == null ? -1 : hover.option();
+        if (over >= 0 && over != circled && affordable(over)) sound("enchant_hover", 0.5, 1 + over * 0.13);
+        circled = over;
         EnchantmentNames.getInstance().initSeed(menu().getEnchantmentSeed());
         var names = new ArrayList<net.minecraft.util.FormattedCharSequence>();
         for (int i = 0; i < 3; i++) names.add(Language.getInstance().getVisualOrder(EnchantmentNames.getInstance().getRandomName(mc.font, 70)));
@@ -136,7 +140,15 @@ final class EnchantingScene extends Scene {
     void tick() {
         ItemStack stack = slot(0).getItem();
         boolean now = stack.isEmpty() || EnchantmentHelper.hasAnyEnchantments(stack);
-        if (now && !enchanted && !stack.isEmpty()) done = Util.getNanos() / 1e9;
+        if (now && !enchanted && !stack.isEmpty()) {
+            done = Util.getNanos() / 1e9;
+            sound("enchant_done", 0.9, 1);
+        }
+        int count = stack.getCount(), gems = slot(1).getItem().getCount();
+        if (items == 0 && count > 0) sound("enchant_place", 0.7, 1);
+        if (lapis >= 0 && gems > lapis) sound("enchant_lapis", 0.6, 1);
+        items = count;
+        lapis = gems;
         enchanted = now;
     }
 
