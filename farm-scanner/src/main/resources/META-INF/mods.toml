@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="[0,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="farmscanner"
+version="1.0.0"
+displayName="Farm Scanner"
+authors="Tetramus"
+displayTest="IGNORE_ALL_VERSION"
+description='''Kliencki skaner farm na dachu Netheru: mapa, lista i trasa pasami.'''
+
+[[dependencies.farmscanner]]
+modId="forge"
+mandatory=true
+versionRange="[54,)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.farmscanner]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.21.4,1.21.5)"
+ordering="NONE"
+side="CLIENT"
