@@ -22,6 +22,6 @@ Działa też na serwerach bez moda, bo wysyła te same kliknięcia co zwykłe me
 
 Klawisze: `B` ustawienia, `H` tryb zdjęć. Ustawienia: `config/bettergraphics.json`.
 
-Obrazki plecaka i run rysuje `python3 tools/textures.py`, a dźwięki pieca tworzy `python3 tools/sounds.py`. Dźwięki zaklinania pochodzą z OpenGameArt.org (CC0, autorzy w `assets/bettergraphics/sounds/CREDITS.txt`).
+Obrazki plecaka i run rysuje `python3 tools/textures.py`, a dźwięki pieca tworzy `python3 tools/sounds.py`. Dźwięki zaklinania pochodzą z OpenGameArt.org (CC0, autorzy w `assets/bettergraphics/sounds/credits.txt`).
 
 Budowanie (JDK 25): `./gradlew build`, wynik w `build/libs`.
